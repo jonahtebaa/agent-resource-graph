@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "category": "keys",
+  "description": "API keys / tokens / OAuth grants \u2014 INDEX ONLY (never values). Renewal procedures.",
+  "secret_rule": "NEVER write the value. Always write the path.",
+  "columns": [
+    "id",
+    "name",
+    "kind",
+    "location",
+    "env_var",
+    "scope_account",
+    "expires",
+    "renewal_procedure",
+    "freshness_budget_hours",
+    "critical"
+  ],
+  "rows": [
+    {
+      "id": "key.li_at",
+      "name": "LinkedIn li_at cookie",
+      "kind": "cookie",
+      "location": "$ENV_FILE",
+      "env_var": "LINKEDIN_LI_AT",
+      "scope_account": "acc.agent.linkedin",
+      "expires": "rolling ~1y",
+      "renewal_procedure": "reference_linkedin_cookie_refresh.md",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/li_agent.sh",
+        "timeout_sec": 15,
+        "min_interval_seconds": 3600
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "li_at expired or invalid (HTTP 302, redirect to login) \u2014 refresh per reference_linkedin_cookie_refresh.md",
+        "latency_ms": 396,
+        "checked_at": "2026-05-03T10:54:40+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      }
+    },
+    {
+      "id": "key.li_jsessionid",
+      "name": "LinkedIn JSESSIONID cookie",
+      "kind": "cookie",
+      "location": "$ENV_FILE",
+      "env_var": "LINKEDIN_JSESSIONID",
+      "scope_account": "acc.agent.linkedin",
+      "expires": "rolling",
+      "renewal_procedure": "with li_at",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/li_agent.sh",
+        "timeout_sec": 15,
+        "min_interval_seconds": 3600
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "li_at expired or invalid (HTTP 302, redirect to login) \u2014 refresh per reference_linkedin_cookie_refresh.md",
+        "latency_ms": 311,
+        "checked_at": "2026-05-03T10:54:41+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      }
+    },
+    {
+      "id": "key.zoho_refresh",
+      "name": "Zoho OAuth refresh token",
+      "kind": "OAuth refresh",
+      "location": "$ENV_FILE",
+      "env_var": "ZOHO_REFRESH_TOKEN",
+      "scope_account": "acc.agent.zoho_mail",
+      "expires": "non-expiring",
+      "renewal_procedure": "260421_1850_zoho-refresh-token_handoff.md",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "notes": "critical=false until creds provisioned (see Phase C audit)"
+    },
+    {
+      "id": "key.meta_page_token",
+      "name": "Meta Page access token",
+      "kind": "API token",
+      "location": "$ENV_FILE",
+      "env_var": "META_BUSINESS_TOKEN",
+      "scope_account": "acc.agent.fb_page",
+      "expires": "long-lived (no expiry per /debug_token <DATE>)",
+      "renewal_procedure": "re-issue from Graph API explorer",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/fb_page.sh",
+        "timeout_sec": 10,
+        "min_interval_seconds": 3600
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "HTTP 400 \u2014 Error validating access token: Session has expired on Saturday, 02-May-26 22:00:00 PDT. The current time is Sunday, 03-May-26 03:54:41 PDT.",
+        "latency_ms": 201,
+        "checked_at": "2026-05-03T10:54:41+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      },
+      "notes": "Meta app id <META_APP_ID>; 25 scopes incl. ads_management, instagram_content_publish"
+    },
+    {
+      "id": "key.ig_graph_token",
+      "name": "IG Graph token",
+      "kind": "API token",
+      "location": "$ENV_FILE (shared with FB)",
+      "env_var": "META_BUSINESS_TOKEN",
+      "scope_account": "acc.agent.ig",
+      "expires": "long-lived (shared with key.meta_page_token)",
+      "renewal_procedure": "with meta_page_token",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/ig_agent.sh",
+        "timeout_sec": 10,
+        "min_interval_seconds": 3600
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "HTTP 400",
+        "latency_ms": 152,
+        "checked_at": "2026-05-03T10:54:41+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      }
+    },
+    {
+      "id": "key.tg_bot_comms",
+      "name": "TG COMMS bot token",
+      "kind": "bot token",
+      "location": "$ENV_FILE",
+      "env_var": "TELEGRAM_BOT_TOKEN",
+      "scope_account": "acc.agent.tg_comms",
+      "expires": "non-expiring",
+      "renewal_procedure": "@BotFather",
+      "freshness_budget_hours": 168,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_comms.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 177,
+        "checked_at": "2026-05-03T11:30:51+00:00"
+      }
+    },
+    {
+      "id": "key.tg_bot_logs",
+      "name": "TG LOGS bot token",
+      "kind": "bot token",
+      "location": "$ENV_FILE",
+      "env_var": "TELEGRAM_LOGS_BOT_TOKEN",
+      "scope_account": "acc.agent.tg_logs",
+      "expires": "non-expiring",
+      "renewal_procedure": "@BotFather",
+      "freshness_budget_hours": 168,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_logs.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 190,
+        "checked_at": "2026-05-03T11:30:51+00:00"
+      }
+    },
+    {
+      "id": "key.tg_bot_hermes",
+      "name": "TG <EXAMPLE_LOCAL_AGENT> bot token",
+      "kind": "bot token",
+      "location": "$ENV_FILE",
+      "env_var": "TELEGRAM_HM_BOT_TOKEN",
+      "scope_account": "acc.agent.tg_hermes",
+      "expires": "non-expiring",
+      "renewal_procedure": "@BotFather",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_hermes.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 163,
+        "checked_at": "2026-05-03T11:30:51+00:00"
+      }
+    },
+    {
+      "id": "key.stripe_secret",
+      "name": "Stripe secret key",
+      "kind": "API key",
+      "location": "$ENV_FILE",
+      "env_var": "STRIPE_SECRET_KEY",
+      "scope_account": "acc.agent.stripe",
+      "expires": "non-expiring",
+      "renewal_procedure": "Stripe dashboard",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "notes": "critical=false until creds provisioned (see Phase C audit)"
+    },
+    {
+      "id": "key.gh_token",
+      "name": "GitHub PAT",
+      "kind": "PAT",
+      "location": "$ENV_FILE",
+      "env_var": "GITHUB_TOKEN",
+      "scope_account": "acc.owner.github",
+      "expires": "per-token",
+      "renewal_procedure": "github settings",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/gh_user.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "gh /user 200",
+        "latency_ms": 353,
+        "checked_at": "2026-05-03T11:30:52+00:00"
+      }
+    },
+    {
+      "id": "key.reddit_client",
+      "name": "Reddit OAuth client",
+      "kind": "OAuth client",
+      "location": "$ENV_FILE",
+      "env_var": "REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET",
+      "scope_account": "acc.agent.reddit",
+      "expires": "non-expiring",
+      "renewal_procedure": "reddit prefs",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/reddit_agent.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "missing REDDIT_CLIENT_ID/SECRET/REFRESH",
+        "latency_ms": 56,
+        "checked_at": "2026-05-03T11:30:52+00:00"
+      }
+    },
+    {
+      "id": "key.composio_token",
+      "name": "<EXAMPLE_OAUTH_PROXY> API token",
+      "kind": "API token",
+      "location": "<EXAMPLE_OAUTH_PROXY> dashboard",
+      "env_var": "COMPOSIO_API_KEY",
+      "scope_account": "acc.agent.composio",
+      "expires": "non-expiring",
+      "renewal_procedure": "<EXAMPLE_OAUTH_PROXY> dashboard",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/composio.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "composio API 200",
+        "latency_ms": 412,
+        "checked_at": "2026-05-03T11:30:52+00:00"
+      }
+    },
+    {
+      "id": "key.board_token",
+      "name": "Board service shared token",
+      "kind": "shared token",
+      "location": "$AGENT_ROOT/services/board/.token",
+      "env_var": "(file)",
+      "scope_account": "prod.board",
+      "expires": "non-expiring",
+      "renewal_procedure": "regenerate via board service",
+      "freshness_budget_hours": 168,
+      "critical": true,
+      "probe": {
+        "command": "test -s $AGENT_ROOT/services/board/.token && echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"token file present\"}'",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "token file present",
+        "checked_at": "2026-05-03T11:30:52+00:00"
+      }
+    },
+    {
+      "id": "key.disabled.anthropic_api",
+      "name": "Anthropic API (DISABLED)",
+      "kind": "API key",
+      "location": "DISABLED",
+      "env_var": "ANTHROPIC_API_KEY_DISABLED_<DATE>",
+      "scope_account": "acc.disabled.anthropic_console",
+      "expires": "n/a",
+      "renewal_procedure": "DO NOT REACTIVATE without ask",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "status_override": "disabled",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/disabled_marker.sh",
+        "timeout_sec": 1
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "disabled \u2014 intentional, see hard_rule_no_paid_model_calls",
+        "latency_ms": 0,
+        "checked_at": "2026-05-03T11:30:52+00:00"
+      }
+    },
+    {
+      "id": "key.disabled.openai_api",
+      "name": "OpenAI API (DISABLED)",
+      "kind": "API key",
+      "location": "DISABLED",
+      "env_var": "OPENAI_API_KEY_DISABLED_<DATE>",
+      "scope_account": "acc.disabled.openai_console",
+      "expires": "n/a",
+      "renewal_procedure": "DO NOT REACTIVATE without ask",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "status_override": "disabled",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/disabled_marker.sh",
+        "timeout_sec": 1
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "disabled \u2014 intentional, see hard_rule_no_paid_model_calls",
+        "latency_ms": 0,
+        "checked_at": "2026-05-03T11:30:53+00:00"
+      }
+    },
+    {
+      "id": "key.disabled.openrouter_api",
+      "name": "OpenRouter API (DISABLED)",
+      "kind": "API key",
+      "location": "DISABLED",
+      "env_var": "OPENROUTER_API_KEY_DISABLED_<DATE>",
+      "scope_account": "acc.disabled.openrouter",
+      "expires": "n/a",
+      "renewal_procedure": "DO NOT REACTIVATE without ask",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "status_override": "disabled",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/disabled_marker.sh",
+        "timeout_sec": 1
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "disabled \u2014 intentional, see hard_rule_no_paid_model_calls",
+        "latency_ms": 0,
+        "checked_at": "2026-05-03T11:30:53+00:00"
+      }
+    }
+  ]
+}

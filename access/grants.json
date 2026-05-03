@@ -1,0 +1,396 @@
+{
+  "schema_version": "1.0",
+  "category": "grants",
+  "description": "Granted reach into surfaces Agent doesn't own \u2014 Owner's resources, MCPs, ad accounts on others' BMs",
+  "columns": [
+    "id",
+    "name",
+    "surface",
+    "granted_via",
+    "scope",
+    "where_secret",
+    "freshness_budget_hours",
+    "critical",
+    "runtime"
+  ],
+  "rows": [
+    {
+      "id": "grant.owner_gmail",
+      "name": "Owner's Gmail",
+      "surface": "owner@gmail.com",
+      "granted_via": "<EXAMPLE_OAUTH_PROXY> OAuth",
+      "scope": "read/send/search",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "notes": "use ONLY via <EXAMPLE_OAUTH_PROXY> + owner-gmail skill",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/composio.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "composio API 200",
+        "latency_ms": 427,
+        "checked_at": "2026-05-03T11:31:04+00:00"
+      }
+    },
+    {
+      "id": "grant.owner_calendar",
+      "name": "Owner's Google Calendar",
+      "surface": "owner@gmail.com calendar",
+      "granted_via": "<EXAMPLE_OAUTH_PROXY> OAuth",
+      "scope": "read/write events",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/composio.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "composio API 200",
+        "latency_ms": 405,
+        "checked_at": "2026-05-03T11:31:05+00:00"
+      }
+    },
+    {
+      "id": "grant.owner_drive",
+      "name": "Owner's Google Drive",
+      "surface": "Drive (Mine + SHARED COMPUTERS)",
+      "granted_via": "<EXAMPLE_OAUTH_PROXY> OAuth + rclone mount",
+      "scope": "read/write",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 6,
+      "critical": true,
+      "probe": {
+        "command": "test -d '$DRIVE_HOME/SHARED COMPUTERS' && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"mount missing\"}'",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:31:05+00:00"
+      }
+    },
+    {
+      "id": "grant.owner_sheets",
+      "name": "Google Sheets",
+      "surface": "Owner's Sheets",
+      "granted_via": "<EXAMPLE_OAUTH_PROXY> OAuth",
+      "scope": "read/write",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 24,
+      "critical": false
+    },
+    {
+      "id": "grant.owner_tasks",
+      "name": "Google Tasks",
+      "surface": "Owner's Tasks",
+      "granted_via": "<EXAMPLE_OAUTH_PROXY> OAuth",
+      "scope": "read/write",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 24,
+      "critical": false
+    },
+    {
+      "id": "grant.owner_mac_screen",
+      "name": "Mac display read",
+      "surface": "Mac screen",
+      "granted_via": "mac_screen_watcher",
+      "scope": "read-only frames",
+      "where_secret": "local watcher",
+      "freshness_budget_hours": 1,
+      "critical": false,
+      "notes": "per reference_mac_screen_watcher.md"
+    },
+    {
+      "id": "grant.owner_mac_microphone",
+      "name": "Mac microphone",
+      "surface": "Mac mic",
+      "granted_via": "voice gateway",
+      "scope": "audio in",
+      "where_secret": "voice 8102",
+      "freshness_budget_hours": 1,
+      "critical": false
+    },
+    {
+      "id": "grant.owner_mac_ssh",
+      "name": "Mac SSH access",
+      "surface": "Mac shell",
+      "granted_via": "Tailscale + key",
+      "scope": "full shell",
+      "where_secret": "~/.ssh/owner_mac",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "ssh -o ConnectTimeout=5 -o BatchMode=yes owner@<MAC_TS_IP> true 2>/dev/null && echo '{\"ok\":true,\"layer\":\"transport\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"mac ssh failed\"}'",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "checked_at": "2026-05-03T11:31:06+00:00"
+      }
+    },
+    {
+      "id": "grant.owner_mac_chrome_cdp",
+      "name": "Mac Chrome via CDP",
+      "surface": "Chrome on Mac",
+      "granted_via": "SSH tunnel",
+      "scope": "drive Chrome",
+      "where_secret": "/chrome-mac script",
+      "freshness_budget_hours": 6,
+      "critical": false
+    },
+    {
+      "id": "grant.meta_ads_agent_bm",
+      "name": "Meta Ads \u2014 Agent's BM",
+      "surface": "Agent's Business Manager",
+      "granted_via": "Meta access",
+      "scope": "full ad mgmt on Agent's BM",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY> + tokens",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "notes": "Agent's BM ONLY \u2014 never Owner's other ad accounts"
+    },
+    {
+      "id": "grant.google_ads",
+      "name": "Google Ads",
+      "surface": "TBD account",
+      "granted_via": "OAuth pending",
+      "scope": "TBD",
+      "where_secret": "TBD",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "notes": "per reference_ad_platform_paths.md"
+    },
+    {
+      "id": "grant.linkedin_ads",
+      "name": "LinkedIn Ads",
+      "surface": "TBD",
+      "granted_via": "OAuth pending",
+      "scope": "TBD",
+      "where_secret": "TBD",
+      "freshness_budget_hours": null,
+      "critical": false
+    },
+    {
+      "id": "grant.tiktok_ads",
+      "name": "TikTok Ads",
+      "surface": "TBD",
+      "granted_via": "OAuth pending",
+      "scope": "TBD",
+      "where_secret": "TBD",
+      "freshness_budget_hours": null,
+      "critical": false
+    },
+    {
+      "id": "grant.canva_mcp",
+      "name": "Canva via MCP",
+      "surface": "Canva designs",
+      "granted_via": "claude_ai_Canva",
+      "scope": "design create/edit/export",
+      "where_secret": "Anthropic-side",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"MCP-resident; checked at MCP boot\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "MCP-resident; checked at MCP boot",
+        "checked_at": "2026-05-03T11:31:06+00:00"
+      }
+    },
+    {
+      "id": "grant.github_mcp",
+      "name": "GitHub via MCP",
+      "surface": "GitHub repos/issues/PRs",
+      "granted_via": "plugin_github_github MCP",
+      "scope": "repo / issue / PR ops",
+      "where_secret": "GH_TOKEN",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/gh_user.sh",
+        "timeout_sec": 15
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "gh /user 200",
+        "latency_ms": 356,
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.stripe_mcp",
+      "name": "Stripe via MCP",
+      "surface": "Stripe payments / customers",
+      "granted_via": "plugin_stripe_stripe MCP",
+      "scope": "payments / customers",
+      "where_secret": "STRIPE_SECRET_KEY",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "notes": "critical=false until Stripe MCP wired (see Phase C)"
+    },
+    {
+      "id": "grant.firecrawl_mcp",
+      "name": "<EXAMPLE_SCRAPER_PRIMARY> MCP",
+      "surface": "web scrape",
+      "granted_via": "MCP",
+      "scope": "scrape",
+      "where_secret": "FIRECRAWL_API_KEY",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"MCP-resident\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "MCP-resident",
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.playwright_mcp",
+      "name": "Playwright MCP",
+      "surface": "browser automation",
+      "granted_via": "MCP",
+      "scope": "automation",
+      "where_secret": "local",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"MCP-resident\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "MCP-resident",
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.chrome_devtools_mcp",
+      "name": "Chrome DevTools MCP",
+      "surface": "live browser debug",
+      "granted_via": "MCP",
+      "scope": "debugging",
+      "where_secret": "local",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"MCP-resident\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "MCP-resident",
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.brightdata_mcp",
+      "name": "<EXAMPLE_SCRAPER_FALLBACK> via MCP",
+      "surface": "scraping fallback (5K free/mo)",
+      "granted_via": "MCP \u2014 node /usr/lib/node_modules/@brightdata/mcp/server.js (was npx, fixed <DATE> due to ENOTEMPTY corrupt cache)",
+      "scope": "scrape",
+      "where_secret": "API_TOKEN in $AGENT_HOME.json",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "node-global",
+      "notes": "Direct node launch + heal_npx_cache.sh cron prevents recurrence"
+    },
+    {
+      "id": "grant.board_local",
+      "name": "Board local API",
+      "surface": "board.owner.com backend",
+      "granted_via": "local API + token",
+      "scope": "structured Q&A with Owner",
+      "where_secret": "$AGENT_ROOT/services/board/.token",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "runtime": "systemd",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/board_local.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "board API 200",
+        "latency_ms": 52,
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.bloom_mcp",
+      "name": "<EXAMPLE_RECALL> memory MCP",
+      "surface": "cross-session recall/remember",
+      "granted_via": "MCP",
+      "scope": "memory",
+      "where_secret": "local",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "runtime": "mcp",
+      "probe": {
+        "command": "test -f $AGENT_ROOT/agent-loom-shim/data/loom.db && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.context_mode_mcp",
+      "name": "Context-mode MCP",
+      "surface": "sandbox indexing/execution",
+      "granted_via": "MCP",
+      "scope": "sandbox",
+      "where_secret": "local",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "runtime": "mcp",
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"MCP-resident\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "MCP-resident",
+        "checked_at": "2026-05-03T11:31:07+00:00"
+      }
+    },
+    {
+      "id": "grant.<EXAMPLE_WORKFLOW>",
+      "name": "<EXAMPLE_WORKFLOW> workflows",
+      "surface": "self-hosted <EXAMPLE_WORKFLOW>",
+      "granted_via": "self-hosted",
+      "scope": "workflow runs",
+      "where_secret": "TBD",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "notes": "enables Owner-calendar checks etc."
+    }
+  ]
+}

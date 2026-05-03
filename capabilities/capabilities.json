@@ -1,0 +1,1018 @@
+{
+  "schema_version": "1.0",
+  "category": "capabilities",
+  "description": "Composed actions \u2014 what Agent can DO. Resolved at runtime by `arg resolve <id>`.",
+  "columns": [
+    "id",
+    "name",
+    "requires",
+    "side_effects",
+    "risk_level",
+    "cost_class",
+    "idempotency",
+    "approval_required",
+    "freshness_budget_hours"
+  ],
+  "rows": [
+    {
+      "id": "cap.comms.ask_owner_form",
+      "name": "Ask Owner a structured form via board",
+      "requires": {
+        "resources": [
+          "host.agent_board",
+          "key.board_token",
+          "grant.owner_mac_chrome_cdp"
+        ],
+        "tools": [
+          "skill.ask"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 1
+    },
+    {
+      "id": "cap.comms.tg_comms_message",
+      "name": "Send a TG COMMS message to Owner",
+      "requires": {
+        "resources": [
+          "chan.tg_comms",
+          "acc.agent.tg_comms",
+          "key.tg_bot_comms"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.comms.tg_logs_alert",
+      "name": "Send a TG LOGS error/breakage alert",
+      "requires": {
+        "resources": [
+          "chan.tg_logs",
+          "acc.agent.tg_logs",
+          "key.tg_bot_logs"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.comms.voice_speak",
+      "name": "Speak via Puck (<EXAMPLE_GENERATIVE_LLM> Live)",
+      "requires": {
+        "resources": [
+          "chan.voice_puck",
+          "host.voice_local"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 1
+    },
+    {
+      "id": "cap.comms.wa_send_owner",
+      "name": "Send WhatsApp to Owner (OWNER_PHONE ONLY)",
+      "requires": {
+        "resources": [
+          "chan.wa_owner",
+          "host.hetzner_main"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "high",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24,
+      "notes": "wa_send_guard.py blocks any other recipient"
+    },
+    {
+      "id": "cap.mac.drive_chrome",
+      "name": "Drive Owner's real Chrome",
+      "requires": {
+        "resources": [
+          "host.owner_mac"
+        ],
+        "access": [
+          "grant.owner_mac_ssh",
+          "grant.owner_mac_chrome_cdp"
+        ],
+        "tools": [
+          "skill.chrome_mac"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 6
+    },
+    {
+      "id": "cap.mac.run_command",
+      "name": "Run shell command on Owner's Mac",
+      "requires": {
+        "resources": [
+          "host.owner_mac"
+        ],
+        "access": [
+          "grant.owner_mac_ssh"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "high",
+      "cost_class": "free",
+      "idempotency": "depends-on-command",
+      "approval_required": false,
+      "freshness_budget_hours": 1
+    },
+    {
+      "id": "cap.mac.move_file_to_downloads",
+      "name": "Move file from SHARED COMPUTERS to ~/Downloads on Mac",
+      "requires": {
+        "resources": [
+          "data.drive_shared",
+          "host.owner_mac"
+        ],
+        "access": [
+          "grant.owner_drive",
+          "grant.owner_mac_ssh"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 6
+    },
+    {
+      "id": "cap.mac.see_screen",
+      "name": "See Owner's Mac screen",
+      "requires": {
+        "access": [
+          "grant.owner_mac_screen"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 1
+    },
+    {
+      "id": "cap.mac.listen_mic",
+      "name": "Listen to Owner's Mac mic (voice)",
+      "requires": {
+        "access": [
+          "grant.owner_mac_microphone"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 1
+    },
+    {
+      "id": "cap.cal.check_owner_calendar",
+      "name": "Check Owner's calendar",
+      "requires": {
+        "access": [
+          "grant.owner_calendar"
+        ],
+        "tools": [
+          "skill.owner_calendar"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.cal.create_event",
+      "name": "Create event on Owner's calendar",
+      "requires": {
+        "access": [
+          "grant.owner_calendar"
+        ],
+        "tools": [
+          "skill.owner_calendar"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.cal.send_calcom_link",
+      "name": "Send a cal.com booking link",
+      "requires": {
+        "resources": [
+          "acc.agent.cal_com"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 168
+    },
+    {
+      "id": "cap.mail.read_owner_gmail",
+      "name": "Read Owner's Gmail",
+      "requires": {
+        "access": [
+          "grant.owner_gmail"
+        ],
+        "tools": [
+          "skill.owner_gmail"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.mail.send_agent_gmail",
+      "name": "Send email as Agent",
+      "requires": {
+        "resources": [
+          "acc.agent.gmail"
+        ],
+        "tools": [
+          "skill.gmail_account"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.mail.send_zoho",
+      "name": "Send email from Zoho address (owner@service_example etc.)",
+      "requires": {
+        "resources": [
+          "acc.agent.zoho_mail",
+          "key.zoho_refresh"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.publish.daily_cross_post",
+      "name": "Publish daily cross-post (LI+FB+IG)",
+      "requires": {
+        "resources": [
+          "acc.agent.linkedin",
+          "acc.agent.fb_page",
+          "acc.agent.ig",
+          "chan.agency_pipeline"
+        ],
+        "tools": [
+          "skill.agency"
+        ]
+      },
+      "side_effects": [
+        "writes-external",
+        "irreversible-without-deletion"
+      ],
+      "risk_level": "high",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24,
+      "rate_limit": {
+        "per_day": 1
+      }
+    },
+    {
+      "id": "cap.publish.linkedin_post",
+      "name": "Publish a LinkedIn post (Agent only)",
+      "requires": {
+        "resources": [
+          "acc.agent.linkedin",
+          "key.li_at"
+        ],
+        "tools": [
+          "skill.oc_linkedin_post"
+        ]
+      },
+      "side_effects": [
+        "writes-external",
+        "irreversible-without-deletion"
+      ],
+      "risk_level": "high",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.publish.fb_page_post",
+      "name": "Publish to Facebook page",
+      "requires": {
+        "resources": [
+          "acc.agent.fb_page",
+          "key.meta_page_token"
+        ]
+      },
+      "side_effects": [
+        "writes-external",
+        "irreversible-without-deletion"
+      ],
+      "risk_level": "high",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.publish.ig_post",
+      "name": "Publish to Instagram",
+      "requires": {
+        "resources": [
+          "acc.agent.ig",
+          "key.ig_graph_token"
+        ],
+        "tools": [
+          "skill.oc_instagram_api"
+        ]
+      },
+      "side_effects": [
+        "writes-external",
+        "irreversible-without-deletion"
+      ],
+      "risk_level": "high",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.publish.daily_blog",
+      "name": "Publish a daily blog post",
+      "requires": {
+        "resources": [
+          "prod.owner_example_com",
+          "chan.blog_owner_example"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.publish.metricool_schedule",
+      "name": "Schedule via Metricool",
+      "requires": {
+        "resources": [
+          "acc.agent.metricool"
+        ],
+        "tools": [
+          "skill.oc_metricool"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.publish.reddit_post",
+      "name": "Post / DM on Reddit",
+      "requires": {
+        "resources": [
+          "acc.agent.reddit",
+          "key.reddit_client"
+        ],
+        "tools": [
+          "skill.reddit_account"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "medium",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 168
+    },
+    {
+      "id": "cap.ads.meta_campaign",
+      "name": "Run a Meta ad campaign",
+      "requires": {
+        "access": [
+          "grant.meta_ads_agent_bm"
+        ],
+        "tools": [
+          "skill.oc_meta_ads"
+        ]
+      },
+      "side_effects": [
+        "writes-external",
+        "costs-money"
+      ],
+      "risk_level": "high",
+      "cost_class": "metered",
+      "idempotency": "non-idempotent",
+      "approval_required": true,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.research.full_plan",
+      "name": "Full multi-deliverable research-and-plan",
+      "requires": {
+        "resources": [
+          "sub.example_generative_llm",
+          "sub.example_search_llm"
+        ],
+        "access": [
+          "grant.firecrawl_mcp",
+          "grant.owner_drive"
+        ],
+        "tools": [
+          "skill.research_and_plan"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.research.deep",
+      "name": "Autonomous deep research (<EXAMPLE_GENERATIVE_LLM>)",
+      "requires": {
+        "resources": [
+          "sub.example_generative_llm"
+        ],
+        "tools": [
+          "skill.deep_research"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.research.live_web",
+      "name": "Live web search reasoning",
+      "requires": {
+        "resources": [
+          "sub.example_generative_llm"
+        ],
+        "tools": [
+          "skill.google_ai_mode"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.research.scrape_primary",
+      "name": "Scrape page (<EXAMPLE_SCRAPER_PRIMARY> primary)",
+      "requires": {
+        "access": [
+          "grant.firecrawl_mcp"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.research.scrape_fallback",
+      "name": "Scrape page (<EXAMPLE_SCRAPER_FALLBACK> fallback)",
+      "requires": {
+        "resources": [
+          "sub.example_scraper_fallback"
+        ],
+        "access": [
+          "grant.brightdata_mcp"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24,
+      "notes": "use when 403/429/Cloudflare/CAPTCHA"
+    },
+    {
+      "id": "cap.geo.daily_hour",
+      "name": "Run daily 02:00 GEO hour",
+      "requires": {
+        "resources": [
+          "prod.owner_example_com",
+          "prod.agentserves_me",
+          "prod.agency_example",
+          "prod.service_example"
+        ],
+        "tools": [
+          "skill.geo"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24,
+      "notes": "NEVER skip; per hard_rule_geo_daily_hour"
+    },
+    {
+      "id": "cap.code.review_5axis",
+      "name": "5-axis code review",
+      "requires": {
+        "resources": [
+          "agent.code_reviewer"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.code.delegate_codex",
+      "name": "Delegate to Codex",
+      "requires": {
+        "resources": [
+          "sub.example_llm_cli"
+        ],
+        "tools": [
+          "skill.codex"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.code.round_table",
+      "name": "Round-table delegation (10-member free roster)",
+      "requires": {
+        "resources": [
+          "sub.example_llm_cli",
+          "sub.example_chat_llm",
+          "sub.example_generative_llm",
+          "sub.example_search_llm",
+          "sub.example_agent_3",
+          "sub.example_local_agent",
+          "sub.example_agent_4",
+          "sub.example_agent_5",
+          "sub.example_agent_6",
+          "sub.example_agent_2"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null,
+      "notes": "<EXAMPLE_PAID_AGENT> opt-in only \u2014 separate cap"
+    },
+    {
+      "id": "cap.code.gsd_phase",
+      "name": "Full GSD phase (discuss \u2192 plan \u2192 execute \u2192 verify \u2192 ship)",
+      "requires": {
+        "resources": [
+          "agent.gsd_family",
+          "data.planning_dirs"
+        ],
+        "tools": [
+          "skill.gsd_progress"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.browser.gstack_local",
+      "name": "Headless QA on local site",
+      "requires": {
+        "resources": [
+          "host.gstack_browser"
+        ],
+        "tools": [
+          "skill.gstack"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.browser.devtools_remote",
+      "name": "Live debug remote site (Chrome DevTools MCP)",
+      "requires": {
+        "access": [
+          "grant.chrome_devtools_mcp"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.browser.playwright_automation",
+      "name": "Browser automation tests (Playwright)",
+      "requires": {
+        "access": [
+          "grant.playwright_mcp"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.files.pdf",
+      "name": "Read/write a PDF",
+      "requires": {
+        "tools": [
+          "skill.pdf"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.files.docx",
+      "name": "Read/write a Word doc",
+      "requires": {
+        "tools": [
+          "skill.docx"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.files.xlsx",
+      "name": "Read/write a spreadsheet",
+      "requires": {
+        "tools": [
+          "skill.xlsx"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.files.pptx",
+      "name": "Read/write a deck",
+      "requires": {
+        "tools": [
+          "skill.pptx"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.files.mac_drive_dropbox",
+      "name": "Drop file into Agent\u2194Mac shared folder",
+      "requires": {
+        "access": [
+          "grant.owner_drive"
+        ],
+        "resources": [
+          "data.drive_shared"
+        ],
+        "tools": [
+          "skill.agent_shared_dropbox"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 6
+    },
+    {
+      "id": "cap.memory.bloom_recall",
+      "name": "Recall cross-session context (bloom)",
+      "requires": {
+        "access": [
+          "grant.bloom_mcp"
+        ],
+        "resources": [
+          "data.bloom_loom"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.memory.bloom_remember",
+      "name": "Save decision to long-term memory (bloom)",
+      "requires": {
+        "access": [
+          "grant.bloom_mcp"
+        ],
+        "resources": [
+          "data.bloom_loom"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.memory.session_handoff",
+      "name": "Write a session handoff",
+      "requires": {
+        "resources": [
+          "data.session_handoffs"
+        ],
+        "tools": [
+          "skill.handoff"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": null
+    },
+    {
+      "id": "cap.business.crm_log_signal",
+      "name": "Log a signal in 20CRM",
+      "requires": {
+        "resources": [
+          "prod.20crm",
+          "data.crm_20"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "non-idempotent",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.business.lead_form_check",
+      "name": "Check lead-form endpoints (4 sites)",
+      "requires": {
+        "resources": [
+          "prod.owner_example_com",
+          "prod.agentserves_me",
+          "prod.agency_example",
+          "prod.service_example"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.business.stripe_charge",
+      "name": "Charge / collect via Stripe",
+      "requires": {
+        "resources": [
+          "acc.agent.stripe",
+          "key.stripe_secret"
+        ],
+        "access": [
+          "grant.stripe_mcp"
+        ]
+      },
+      "side_effects": [
+        "writes-external",
+        "costs-money",
+        "irreversible-without-refund"
+      ],
+      "risk_level": "critical",
+      "cost_class": "metered",
+      "idempotency": "exactly-once-required",
+      "approval_required": true,
+      "freshness_budget_hours": 24,
+      "rollback": {
+        "type": "refund",
+        "note": "Stripe refund within 60 days, otherwise manual"
+      }
+    },
+    {
+      "id": "cap.business.canva_asset",
+      "name": "Generate a Canva asset",
+      "requires": {
+        "resources": [
+          "acc.agent.canva"
+        ],
+        "access": [
+          "grant.canva_mcp"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.system.probe_self",
+      "name": "Probe own system health (arg probe-all)",
+      "requires": {
+        "resources": [
+          "prod.arg"
+        ]
+      },
+      "side_effects": [],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 1,
+      "probe": {
+        "command": "/usr/local/bin/arg probe-all >/dev/null && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"runtime\"}'",
+        "timeout_sec": 60
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "transport",
+        "hint": "timeout 60s",
+        "evidence": "",
+        "checked_at": "2026-05-03T11:32:07+00:00"
+      }
+    },
+    {
+      "id": "cap.system.escalate_breakage",
+      "name": "Escalate breakage to TG LOGS",
+      "requires": {
+        "resources": [
+          "chan.tg_logs",
+          "key.tg_bot_logs"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    },
+    {
+      "id": "cap.system.report_effectiveness",
+      "name": "Report system effectiveness in evening brief",
+      "requires": {
+        "resources": [
+          "chan.evening_brief",
+          "chan.tg_comms"
+        ]
+      },
+      "side_effects": [
+        "writes-external"
+      ],
+      "risk_level": "low",
+      "cost_class": "free",
+      "idempotency": "safe-retry",
+      "approval_required": false,
+      "freshness_budget_hours": 24
+    }
+  ]
+}

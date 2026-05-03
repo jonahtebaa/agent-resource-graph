@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "category": "channels",
+  "description": "Outbound surfaces \u2014 where Agent publishes, speaks, alerts, asks",
+  "columns": [
+    "id",
+    "name",
+    "kind",
+    "addressing",
+    "formatting_contract",
+    "depends_on",
+    "critical"
+  ],
+  "rows": [
+    {
+      "id": "chan.tg_comms",
+      "name": "TG COMMS",
+      "kind": "telegram",
+      "addressing": "agent_alert.py --level low/normal/high",
+      "formatting_contract": "plain text, no markdown, Beirut time, bro register",
+      "depends_on": [
+        "acc.agent.tg_comms",
+        "key.tg_bot_comms"
+      ],
+      "critical": true,
+      "notes": "Owner-conversations + business wins. SIP for good news OK",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_comms.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 192,
+        "checked_at": "2026-05-03T11:31:02+00:00"
+      }
+    },
+    {
+      "id": "chan.tg_logs",
+      "name": "TG LOGS",
+      "kind": "telegram",
+      "addressing": "agent_alert.py --logs",
+      "formatting_contract": "plain text, technical, no markdown",
+      "depends_on": [
+        "acc.agent.tg_logs",
+        "key.tg_bot_logs"
+      ],
+      "critical": true,
+      "notes": "ALL automated errors. SIP for errors BANNED",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_logs.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 195,
+        "checked_at": "2026-05-03T11:31:02+00:00"
+      }
+    },
+    {
+      "id": "chan.tg_hermes",
+      "name": "TG <EXAMPLE_LOCAL_AGENT>",
+      "kind": "telegram",
+      "addressing": "@agent_hermes_server_bot",
+      "formatting_contract": "plain text",
+      "depends_on": [
+        "acc.agent.tg_hermes",
+        "key.tg_bot_hermes"
+      ],
+      "critical": false,
+      "notes": "<EXAMPLE_LOCAL_AGENT> gateway, NEW <DATE>",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_hermes.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 159,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "chan.voice_puck",
+      "name": "Voice (Puck via <EXAMPLE_GENERATIVE_LLM> Live)",
+      "kind": "voice",
+      "addressing": "voice gateway 8102",
+      "formatting_contract": "spoken",
+      "depends_on": [
+        "host.voice_local"
+      ],
+      "critical": true,
+      "notes": "Puck personality, NEVER switch model",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/voice_gateway.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "sip-pure-bridge active, 8102 listening",
+        "latency_ms": 83,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "chan.board",
+      "name": "board.owner.com",
+      "kind": "web",
+      "addressing": "ask skill / direct API",
+      "formatting_contract": "structured forms",
+      "depends_on": [
+        "host.agent_board",
+        "key.board_token"
+      ],
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/board_local.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "board API 200",
+        "latency_ms": 26,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "chan.evening_brief",
+      "name": "Evening brief",
+      "kind": "telegram",
+      "addressing": "evening_brief.py",
+      "formatting_contract": "plain text, sectioned",
+      "depends_on": [
+        "chan.tg_comms"
+      ],
+      "critical": false,
+      "notes": "critical=false: this is a routine output, not an atom with a probable surface (see routines/routines.json:rou.evening_brief)"
+    },
+    {
+      "id": "chan.agency_pipeline",
+      "name": "/agency cross-post (LI+FB+IG)",
+      "kind": "social",
+      "addressing": "/agency skill",
+      "formatting_contract": "branded image + caption",
+      "depends_on": [
+        "acc.agent.linkedin",
+        "acc.agent.fb_page",
+        "acc.agent.ig"
+      ],
+      "critical": true,
+      "notes": "ONLY publishing pipeline",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/agency_pipeline.sh",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "agency skill/cmd present",
+        "latency_ms": 22,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "chan.blog_owner_example",
+      "name": "blog.owner.com",
+      "kind": "web",
+      "addressing": "site CMS",
+      "formatting_contract": "branded HTML",
+      "depends_on": [
+        "prod.owner_example_com"
+      ],
+      "critical": true,
+      "notes": "daily blog post",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://owner.com/blog",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://owner.com/blog \u2192 308",
+        "latency_ms": 118,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "chan.narration",
+      "name": "Mac voice narration",
+      "kind": "voice",
+      "addressing": "narration script",
+      "formatting_contract": "spoken",
+      "depends_on": [
+        "host.owner_mac",
+        "host.voice_local"
+      ],
+      "critical": false
+    },
+    {
+      "id": "chan.email_agent",
+      "name": "Agent's Gmail",
+      "kind": "email",
+      "addressing": "gmail-account skill",
+      "formatting_contract": "email",
+      "depends_on": [
+        "acc.agent.gmail"
+      ],
+      "critical": false,
+      "notes": "NEVER cold outreach (paused)",
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"<EXAMPLE_OAUTH_PROXY>-managed; check via composio probe\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "<EXAMPLE_OAUTH_PROXY>-managed; check via composio probe",
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "chan.email_zoho",
+      "name": "Zoho business email",
+      "kind": "email",
+      "addressing": "zoho-mail skill",
+      "formatting_contract": "email",
+      "depends_on": [
+        "acc.agent.zoho_mail"
+      ],
+      "critical": false,
+      "notes": "critical=false: state mirrors acc.agent.zoho_mail; no separate probe surface"
+    },
+    {
+      "id": "chan.wa_owner",
+      "name": "WhatsApp to Owner",
+      "kind": "whatsapp",
+      "addressing": "wa_send_guard.py (locked to OWNER_PHONE)",
+      "formatting_contract": "plain text",
+      "depends_on": [
+        "host.hetzner_main"
+      ],
+      "critical": true,
+      "notes": "ONLY OWNER_PHONE \u2014 code-enforced",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/wa_evolution.sh",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "agent-evolution container running",
+        "latency_ms": 78,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    }
+  ]
+}

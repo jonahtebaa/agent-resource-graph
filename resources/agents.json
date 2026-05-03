@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "category": "agents",
+  "description": "Sub-agents Agent dispatches via the <EXAMPLE_HARNESS> Agent tool \u2014 distinct from external subsystems",
+  "columns": [
+    "id",
+    "name",
+    "scope",
+    "tools",
+    "when_to_use"
+  ],
+  "rows": [
+    {
+      "id": "agent.general_purpose",
+      "name": "general-purpose",
+      "scope": "open-ended search / multi-step research",
+      "tools": "*",
+      "when_to_use": "broad codebase exploration"
+    },
+    {
+      "id": "agent.explore",
+      "name": "Explore",
+      "scope": "fast read-only search",
+      "tools": "Read/Grep/Glob/Bash",
+      "when_to_use": "locating files / symbols quickly"
+    },
+    {
+      "id": "agent.plan",
+      "name": "Plan",
+      "scope": "implementation strategy",
+      "tools": "read-only",
+      "when_to_use": "designing approach for non-trivial tasks"
+    },
+    {
+      "id": "agent.code_reviewer",
+      "name": "code-reviewer",
+      "scope": "5-axis review (correctness/readability/architecture/security/perf)",
+      "tools": "*",
+      "when_to_use": "before merge"
+    },
+    {
+      "id": "agent.code_simplifier",
+      "name": "code-simplifier",
+      "scope": "clarity refactor",
+      "tools": "*",
+      "when_to_use": "clean up recently modified code"
+    },
+    {
+      "id": "agent.security_auditor",
+      "name": "security-auditor",
+      "scope": "vuln scan, threat modeling",
+      "tools": "*",
+      "when_to_use": "security-focused review"
+    },
+    {
+      "id": "agent.test_engineer",
+      "name": "test-engineer",
+      "scope": "test design / writing",
+      "tools": "*",
+      "when_to_use": "test strategy"
+    },
+    {
+      "id": "agent.frontend_developer",
+      "name": "Frontend Developer",
+      "scope": "UI building",
+      "tools": "*",
+      "when_to_use": "React/Vue/Angular work"
+    },
+    {
+      "id": "agent.ui_designer",
+      "name": "UI Designer",
+      "scope": "visual design systems",
+      "tools": "*",
+      "when_to_use": "component libraries"
+    },
+    {
+      "id": "agent.content_creator",
+      "name": "Content Creator",
+      "scope": "copy / editorial",
+      "tools": "text",
+      "when_to_use": "multi-platform campaigns"
+    },
+    {
+      "id": "agent.claude_code_guide",
+      "name": "claude-code-guide",
+      "scope": "CC features / hooks / SDK / Anthropic API",
+      "tools": "Bash/Read/WebFetch",
+      "when_to_use": "CC questions"
+    },
+    {
+      "id": "agent.gsd_family",
+      "name": "gsd-* family (60+)",
+      "scope": "full GSD methodology suite",
+      "tools": "varies",
+      "when_to_use": "structured project work"
+    },
+    {
+      "id": "agent.hookify_analyzer",
+      "name": "hookify:conversation-analyzer",
+      "scope": "transcript mining",
+      "tools": "Read/Grep",
+      "when_to_use": "hook authoring"
+    },
+    {
+      "id": "agent.superpowers_reviewer",
+      "name": "superpowers:code-reviewer",
+      "scope": "step-end review",
+      "tools": "*",
+      "when_to_use": "major project step done"
+    }
+  ]
+}

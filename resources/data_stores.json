@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "category": "data_stores",
+  "description": "Durable data stores Agent reads / writes \u2014 primitives, not composites",
+  "columns": [
+    "id",
+    "name",
+    "kind",
+    "location",
+    "freshness_budget_hours",
+    "critical"
+  ],
+  "rows": [
+    {
+      "id": "data.bloom_loom",
+      "name": "<EXAMPLE_RECALL> memory loom.db",
+      "kind": "SQLite",
+      "location": "$AGENT_ROOT/agent-loom-shim/data/loom.db",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "test -s $AGENT_ROOT/agent-loom-shim/data/loom.db && echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"file present\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "file present",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.agent_pg",
+      "name": "agentdb PostgreSQL",
+      "kind": "PostgreSQL",
+      "location": "postgresql://agent:***@localhost:5432/agentdb",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/agent_pg.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "pg_isready ok",
+        "latency_ms": 88,
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.agent_redis",
+      "name": "Agent Redis queue",
+      "kind": "Redis",
+      "location": "localhost:6379",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "PW=$(grep -E \"^REDIS_PASSWORD=\" $ENV_FILE 2>/dev/null | head -1 | cut -d= -f2- | tr -d '\"'); redis-cli -h localhost -a \"$PW\" --no-auth-warning ping 2>/dev/null | grep -q PONG && echo '{\"ok\":true,\"layer\":\"transport\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"redis ping failed\"}'",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.session_handoffs",
+      "name": "Session handoff archive",
+      "kind": "files",
+      "location": "$AGENT_ROOT/data/session_handoffs/",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "test -d $AGENT_ROOT/data/session_handoffs && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.planning_dirs",
+      "name": "Per-repo .planning/ directories",
+      "kind": "files",
+      "location": "<repo>/.planning/",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "notes": "GSD-structured per-repo"
+    },
+    {
+      "id": "data.knowledge_kb",
+      "name": "Knowledge base index",
+      "kind": "files",
+      "location": "$AGENT_ROOT/tools/claude-memory-compiler/knowledge/index.md",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "test -f $AGENT_ROOT/tools/claude-memory-compiler/knowledge/index.md && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.context_mode_kb",
+      "name": "Context-mode FTS5 sandbox",
+      "kind": "FTS5",
+      "location": "sandbox",
+      "freshness_budget_hours": 1,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/file_check.sh $AGENT_HOME/context-mode/sessions",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "dir $AGENT_HOME/context-mode/sessions, 1 subdirs",
+        "latency_ms": 37,
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.board_forms",
+      "name": "Board ask form archive",
+      "kind": "JSON",
+      "location": "$AGENT_ROOT/data/board_forms/*.json",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "test -d $AGENT_ROOT/data/board_forms && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.drive_shared",
+      "name": "Google Drive (Mine + SHARED COMPUTERS)",
+      "kind": "files",
+      "location": "$DRIVE_HOME/SHARED COMPUTERS/",
+      "freshness_budget_hours": 6,
+      "critical": true,
+      "probe": {
+        "command": "test -d '$DRIVE_HOME/SHARED COMPUTERS' && echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"mounted\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"drive not mounted\"}'",
+        "timeout_sec": 5
+      },
+      "notes": "rclone-mounted; DOCUMENTATION/, RESEARCH AND PLAN/, owner SHARED/",
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "mounted",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "data.logs_journal",
+      "name": "systemd journal + /var/log/agent-*",
+      "kind": "files",
+      "location": "journalctl + /var/log/",
+      "freshness_budget_hours": 1,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/journal_alive.sh",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "runtime",
+        "evidence": "journalctl: 2553 entries last 5min",
+        "latency_ms": 103,
+        "checked_at": "2026-05-03T11:30:56+00:00"
+      }
+    },
+    {
+      "id": "data.arg_events",
+      "name": "ARG event journal",
+      "kind": "NDJSON",
+      "location": "$ARG_HOME/observability/events/",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "test -d $ARG_HOME/observability/events && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:30:56+00:00"
+      }
+    },
+    {
+      "id": "data.arg_inbox",
+      "name": "ARG sub-agent proposal inbox",
+      "kind": "JSON",
+      "location": "$ARG_HOME/observability/inbox/",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "probe": {
+        "command": "test -d $ARG_HOME/observability/inbox && echo '{\"ok\":true,\"layer\":\"shape\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "checked_at": "2026-05-03T11:30:56+00:00"
+      }
+    },
+    {
+      "id": "data.crm_20",
+      "name": "20CRM data",
+      "kind": "PostgreSQL (twenty)",
+      "location": "postgresql://...:5432/calcom (TBD)",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/twenty_crm.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "agent-twenty container running (healthz unmapped)",
+        "latency_ms": 85,
+        "checked_at": "2026-05-03T11:30:56+00:00"
+      }
+    }
+  ]
+}

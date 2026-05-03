@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "category": "hosts",
+  "description": "Machines Agent runs on or can reach",
+  "columns": [
+    "id",
+    "name",
+    "kind",
+    "address",
+    "reachability",
+    "role",
+    "freshness_budget_hours",
+    "critical"
+  ],
+  "rows": [
+    {
+      "id": "host.hetzner_main",
+      "name": "Hetzner main (<PRIMARY_HOST_NAME>)",
+      "kind": "VPS",
+      "address": "<HOST_PUBLIC_IP> / <PRIMARY_HOST_NAME>",
+      "reachability": "direct (this is home)",
+      "role": "primary Agent runtime",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"local host\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "local host",
+        "checked_at": "2026-05-03T11:30:53+00:00"
+      }
+    },
+    {
+      "id": "host.contabo",
+      "name": "Contabo (sibling backup runtime)",
+      "kind": "VPS",
+      "address": "<SIBLING_PUBLIC_IP> / <SIBLING_TS_IP> (Tailscale)",
+      "reachability": "ssh contabo",
+      "role": "off-host backup, redundancy",
+      "freshness_budget_hours": 6,
+      "critical": true,
+      "probe": {
+        "command": "ssh -o ConnectTimeout=5 -o BatchMode=yes contabo 'echo ok' >/dev/null && echo '{\"ok\":true,\"layer\":\"transport\",\"evidence\":\"ssh ok\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"ssh failed\"}'",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "ssh ok",
+        "checked_at": "2026-05-03T11:30:53+00:00"
+      }
+    },
+    {
+      "id": "host.owner_mac",
+      "name": "Owner's Mac",
+      "kind": "desktop",
+      "address": "<MAC_TS_IP> (Tailscale)",
+      "reachability": "ssh owner@<MAC_TS_IP>",
+      "role": "Owner's daily driver \u2014 CDP / mic / screen-watcher",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "ssh -o ConnectTimeout=5 -o BatchMode=yes owner@<MAC_TS_IP> 'true' && echo '{\"ok\":true,\"layer\":\"transport\",\"evidence\":\"ssh ok\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"ssh failed\"}'",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "ssh ok",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "host.mac_chrome_cdp",
+      "name": "Mac Chrome (via CDP)",
+      "kind": "browser",
+      "address": "tunneled CDP on Mac:9222",
+      "reachability": "/chrome-mac wrapper",
+      "role": "drive Owner's real Chrome remotely",
+      "freshness_budget_hours": 6,
+      "critical": false,
+      "probe": {
+        "command": "ss -ltn 2>/dev/null | grep -q ':9222 ' && echo '{\"ok\":true,\"layer\":\"transport\",\"evidence\":\"CDP tunnel up\"}' || echo '{\"ok\":false,\"layer\":\"transport\",\"hint\":\"CDP tunnel down (run chrome-mac up)\"}'",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "transport",
+        "hint": "CDP tunnel down (run chrome-mac up)",
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "host.gstack_browser",
+      "name": "GStack headless browser",
+      "kind": "headless browser",
+      "address": "local on hetzner_main",
+      "reachability": "gstack CLI",
+      "role": "QA / dogfooding / scraping",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/systemd_unit.sh gstack-browser",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "runtime",
+        "hint": "gstack-browser inactive",
+        "latency_ms": 28,
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "host.agent_board",
+      "name": "board.owner.com backend",
+      "kind": "local service",
+      "address": "127.0.0.1:8211",
+      "reachability": "curl localhost",
+      "role": "ask + board skills depend on this",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/board_local.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "board API 200",
+        "latency_ms": 41,
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "host.voice_local",
+      "name": "Voice gateway (<EXAMPLE_GENERATIVE_LLM> Live + Puck)",
+      "kind": "local service",
+      "address": "127.0.0.1:8102",
+      "reachability": "direct",
+      "role": "voice channel",
+      "freshness_budget_hours": 1,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/voice_gateway.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "sip-pure-bridge active, 8102 listening",
+        "latency_ms": 79,
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    },
+    {
+      "id": "host.hermes_gateway",
+      "name": "<EXAMPLE_LOCAL_AGENT> (Nous Research) gateway",
+      "kind": "local service",
+      "address": "systemd: hermes-gateway",
+      "reachability": "systemctl",
+      "role": "<EXAMPLE_LOCAL_AGENT> bridge \u2014 round-table delegate",
+      "freshness_budget_hours": 6,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/systemd_unit.sh hermes-gateway",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "hermes-gateway active",
+        "latency_ms": 48,
+        "checked_at": "2026-05-03T11:30:55+00:00"
+      }
+    }
+  ]
+}

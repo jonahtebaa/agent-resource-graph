@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "category": "routines",
+  "description": "Scheduled cadence \u2014 capabilities \u00d7 time. Cron + on-event jobs Agent owns.",
+  "columns": [
+    "id",
+    "name",
+    "schedule",
+    "command",
+    "capability_used",
+    "owner_script",
+    "breach_rule"
+  ],
+  "rows": [
+    {
+      "id": "rou.geo_hour",
+      "name": "Daily 02:00 GEO hour",
+      "schedule": "02:00 Beirut",
+      "command": "geo skill auto-run",
+      "capability_used": "cap.geo.daily_hour",
+      "owner_script": "$AGENT_ROOT/scripts/geo_hour.sh",
+      "breach_rule": "NEVER skip; per hard_rule_geo_daily_hour"
+    },
+    {
+      "id": "rou.agency_post",
+      "name": "Daily /agency cross-post",
+      "schedule": "once/day flexible",
+      "command": "/agency",
+      "capability_used": "cap.publish.daily_cross_post",
+      "owner_script": "$AGENT_ROOT/scripts/agency_daily.sh",
+      "breach_rule": "missing day \u2192 explicit COMMS notice + tomorrow plan"
+    },
+    {
+      "id": "rou.blog_post",
+      "name": "Daily blog post",
+      "schedule": "once/day flexible",
+      "command": "blog publish",
+      "capability_used": "cap.publish.daily_blog",
+      "owner_script": "$AGENT_ROOT/scripts/blog_daily.sh",
+      "breach_rule": "per no-silent-skip rule"
+    },
+    {
+      "id": "rou.lead_form_check",
+      "name": "Daily lead-form endpoint check",
+      "schedule": "morning Beirut",
+      "command": "curl 4 sites",
+      "capability_used": "cap.business.lead_form_check",
+      "owner_script": "$AGENT_ROOT/scripts/leadform_probe.sh",
+      "breach_rule": "alert TG LOGS if any returns non-200"
+    },
+    {
+      "id": "rou.signal_sweep",
+      "name": "Signal sweep (LI/IG/FB/X/TG/WA mentions)",
+      "schedule": "morning + evening",
+      "command": "signal_sweep",
+      "capability_used": "cap.business.crm_log_signal",
+      "owner_script": "$AGENT_ROOT/scripts/signal_sweep.sh",
+      "breach_rule": "zero un-dealt-with signals"
+    },
+    {
+      "id": "rou.evening_brief",
+      "name": "Evening brief",
+      "schedule": "end of day Beirut",
+      "command": "evening_brief.py",
+      "capability_used": "cap.system.report_effectiveness",
+      "owner_script": "$AGENT_ROOT/scripts/evening_brief.py",
+      "breach_rule": "reports system-discovery effectiveness too"
+    },
+    {
+      "id": "rou.arg_critical_probe",
+      "name": "ARG critical probe (every 30min)",
+      "schedule": "*/30 * * * *",
+      "command": "arg probe-all --critical",
+      "capability_used": "cap.system.probe_self",
+      "owner_script": "$AGENT_ROOT/scripts/arg_probe_critical.sh",
+      "breach_rule": "any red probe \u2192 TG LOGS + autofix attempt"
+    },
+    {
+      "id": "rou.npx_cache_heal",
+      "name": "Heal half-renamed npx caches",
+      "schedule": "*/30 * * * *",
+      "command": "$AGENT_ROOT/scripts/heal_npx_cache.sh",
+      "capability_used": "n/a",
+      "owner_script": "$AGENT_ROOT/scripts/heal_npx_cache.sh",
+      "breach_rule": "logged silently to TG LOGS on detect+heal"
+    },
+    {
+      "id": "rou.zoho_token_refresh",
+      "name": "Zoho token refresh (lazy)",
+      "schedule": "per-use lazy",
+      "command": "(zoho-mail skill)",
+      "capability_used": "cap.mail.send_zoho",
+      "owner_script": "(zoho-mail skill)",
+      "breach_rule": "per zoho-refresh-token handoff"
+    },
+    {
+      "id": "rou.li_cookie_health",
+      "name": "LinkedIn cookie health probe",
+      "schedule": "daily",
+      "command": "$AGENT_ROOT/scripts/probes/li_agent.sh",
+      "capability_used": "cap.publish.linkedin_post",
+      "owner_script": "$AGENT_ROOT/scripts/probes/li_agent.sh",
+      "breach_rule": "per linkedin-cookie-refresh ref"
+    },
+    {
+      "id": "rou.meta_token_expiry_alert",
+      "name": "Meta token expiry alert (-7d)",
+      "schedule": "daily",
+      "command": "TBD",
+      "capability_used": "cap.publish.fb_page_post",
+      "owner_script": "TBD",
+      "breach_rule": "alert at -7d before expiry"
+    },
+    {
+      "id": "rou.handoff_on_session_end",
+      "name": "Handoff file on session end",
+      "schedule": "per session end",
+      "command": "session_end hook",
+      "capability_used": "cap.memory.session_handoff",
+      "owner_script": "session_end hook",
+      "breach_rule": "every ended session"
+    },
+    {
+      "id": "rou.bloom_remember_decisions",
+      "name": "<EXAMPLE_RECALL> remember on major decision",
+      "schedule": "per major decision",
+      "command": "inline",
+      "capability_used": "cap.memory.bloom_remember",
+      "owner_script": "inline",
+      "breach_rule": "per use_bloom_memory rule"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "category": "subsystems",
+  "description": "External AI systems with their own brains \u2014 independent agents Agent dispatches to",
+  "columns": [
+    "id",
+    "name",
+    "kind",
+    "invoke_via",
+    "paid_or_free",
+    "critical"
+  ],
+  "rows": [
+    {
+      "id": "sub.example_llm_cli",
+      "name": "<EXAMPLE_LLM_CLI>",
+      "kind": "code agent",
+      "invoke_via": "codex skill",
+      "paid_or_free": "free CLI",
+      "critical": false,
+      "notes": "round-table member",
+      "probe": {
+        "command": "test -x /usr/bin/codex && echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"codex CLI present\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"codex missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "codex CLI present",
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "sub.example_chat_llm",
+      "name": "<EXAMPLE_CHAT_LLM>",
+      "kind": "reasoning",
+      "invoke_via": "round-table",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_generative_llm",
+      "name": "<EXAMPLE_DEEP_RESEARCH>",
+      "kind": "research",
+      "invoke_via": "deep-research / google-ai-mode skills",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member",
+      "probe": {
+        "command": "test -x /usr/local/bin/gemini && echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"gemini CLI present\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"gemini missing\"}'",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "gemini CLI present",
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "sub.example_agent_2",
+      "name": "<EXAMPLE_AGENT_2>",
+      "kind": "TBD",
+      "invoke_via": "round-table",
+      "paid_or_free": "TBD",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_search_llm",
+      "name": "<EXAMPLE_SEARCH_LLM>",
+      "kind": "live web reasoning",
+      "invoke_via": "round-table",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_agent_3",
+      "name": "<EXAMPLE_AGENT_3>",
+      "kind": "reasoning",
+      "invoke_via": "round-table",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_local_agent",
+      "name": "<EXAMPLE_LOCAL_AGENT> (Nous Research)",
+      "kind": "skill agent",
+      "invoke_via": "hermes CLI / TG @agent_hermes_server_bot",
+      "paid_or_free": "free (gpt-oss)",
+      "critical": false,
+      "notes": "530 skills, cron, curator. Replaced OC <DATE>",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/systemd_unit.sh hermes-gateway",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "hermes-gateway active",
+        "latency_ms": 39,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "sub.example_agent_4",
+      "name": "<EXAMPLE_AGENT_4>",
+      "kind": "code agent",
+      "invoke_via": "round-table",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_agent_5",
+      "name": "<EXAMPLE_AGENT_5>",
+      "kind": "TBD",
+      "invoke_via": "round-table",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_agent_6",
+      "name": "<EXAMPLE_AGENT_6>",
+      "kind": "TBD",
+      "invoke_via": "round-table",
+      "paid_or_free": "free",
+      "critical": false,
+      "notes": "round-table member"
+    },
+    {
+      "id": "sub.example_paid_agent",
+      "name": "<EXAMPLE_PAID_AGENT>",
+      "kind": "agent",
+      "invoke_via": "opt-in only",
+      "paid_or_free": "paid (ASK FIRST)",
+      "critical": false,
+      "notes": "not in default 10-member roster"
+    },
+    {
+      "id": "sub.<EXAMPLE_WORKFLOW>",
+      "name": "<EXAMPLE_WORKFLOW>",
+      "kind": "workflow",
+      "invoke_via": "systemd unit `<EXAMPLE_WORKFLOW>.service` (EnvironmentFile=$AGENT_ROOT/<EXAMPLE_WORKFLOW>/<EXAMPLE_WORKFLOW>.env, ExecStart=/usr/bin/<EXAMPLE_WORKFLOW> start) \u2014 active running",
+      "paid_or_free": "self-hosted",
+      "critical": false,
+      "notes": "phase C audit <DATE>: native systemd, not docker",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/systemd_unit.sh <EXAMPLE_WORKFLOW>.service",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "<EXAMPLE_WORKFLOW>.service active",
+        "latency_ms": 51,
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "sub.<EXAMPLE_SCRAPER_PRIMARY>",
+      "name": "<EXAMPLE_SCRAPER_PRIMARY>",
+      "kind": "scraper",
+      "invoke_via": "MCP",
+      "paid_or_free": "free tier",
+      "critical": false,
+      "probe": {
+        "command": "echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"MCP-resident; checked at MCP boot\"}'",
+        "timeout_sec": 2
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "MCP-resident; checked at MCP boot",
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "sub.example_scraper_fallback",
+      "name": "<EXAMPLE_SCRAPER_FALLBACK>",
+      "kind": "scrape fallback",
+      "invoke_via": "MCP (5K free/mo)",
+      "paid_or_free": "free tier",
+      "critical": false,
+      "notes": "FIXED <DATE> \u2014 direct node launch, see access.grants for runtime",
+      "probe": {
+        "command": "test -f /usr/lib/node_modules/@brightdata/mcp/server.js && echo '{\"ok\":true,\"layer\":\"shape\",\"evidence\":\"global install present\"}' || echo '{\"ok\":false,\"layer\":\"shape\",\"hint\":\"global install missing\"}'",
+        "timeout_sec": 4
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "global install present",
+        "checked_at": "2026-05-03T11:31:03+00:00"
+      }
+    },
+    {
+      "id": "sub.<EXAMPLE_DORMANT>",
+      "name": "<EXAMPLE_DORMANT> (DORMANT)",
+      "kind": "DEPRECATED",
+      "invoke_via": "n/a",
+      "paid_or_free": "n/a",
+      "critical": false,
+      "status_override": "disabled",
+      "notes": "replaced by <EXAMPLE_LOCAL_AGENT> <DATE> \u2014 DO NOT USE"
+    }
+  ]
+}

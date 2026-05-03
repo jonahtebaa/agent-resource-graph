@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "category": "products",
+  "description": "Products WE built / own \u2014 distinct from external SaaS (accounts.json)",
+  "columns": [
+    "id",
+    "name",
+    "surface",
+    "role",
+    "hosted_on",
+    "owner",
+    "critical"
+  ],
+  "rows": [
+    {
+      "id": "prod.20crm",
+      "name": "20CRM",
+      "surface": "internal",
+      "role": "CRM for Webspot/PGPro/Photogenic",
+      "hosted_on": "host.hetzner_main (twenty container)",
+      "owner": "Owner",
+      "critical": false,
+      "notes": "NOT a warm-lead pipeline (per feedback_no_warm_lead_pipeline)",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://crm.owner.com",
+        "timeout_sec": 15
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://crm.owner.com \u2192 302",
+        "latency_ms": 216,
+        "checked_at": "2026-05-03T11:30:56+00:00"
+      }
+    },
+    {
+      "id": "prod.owner_example_com",
+      "name": "owner.com",
+      "surface": "https://owner.com",
+      "role": "Owner's personal site, hub for inbound",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://owner.com",
+        "timeout_sec": 12
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://owner.com \u2192 200",
+        "latency_ms": 110,
+        "checked_at": "2026-05-03T11:30:56+00:00"
+      }
+    },
+    {
+      "id": "prod.agentserves_me",
+      "name": "agentserves.me",
+      "surface": "https://agentserves.me",
+      "role": "Agent's public site",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://agentserves.me",
+        "timeout_sec": 12
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://agentserves.me \u2192 301",
+        "latency_ms": 246,
+        "checked_at": "2026-05-03T11:30:57+00:00"
+      }
+    },
+    {
+      "id": "prod.agency_example",
+      "name": "agency_example",
+      "surface": "https://agency_example",
+      "role": "Webspot agency site (SEO juice)",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://agency_example",
+        "timeout_sec": 12
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://agency_example \u2192 200",
+        "latency_ms": 2266,
+        "checked_at": "2026-05-03T11:30:59+00:00"
+      }
+    },
+    {
+      "id": "prod.service_example",
+      "name": "service_example",
+      "surface": "https://service_example",
+      "role": "PGPro service site",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://service_example",
+        "timeout_sec": 12
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://service_example \u2192 200",
+        "latency_ms": 1844,
+        "checked_at": "2026-05-03T11:31:01+00:00"
+      }
+    },
+    {
+      "id": "prod.board",
+      "name": "board.owner.com",
+      "surface": "https://board.owner.com",
+      "role": "structured Q&A board (forms + notes)",
+      "hosted_on": "host.hetzner_main",
+      "owner": "Owner",
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/site_check.sh https://board.owner.com",
+        "timeout_sec": 12
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "transport",
+        "evidence": "https://board.owner.com \u2192 200",
+        "latency_ms": 100,
+        "checked_at": "2026-05-03T11:31:01+00:00"
+      }
+    },
+    {
+      "id": "prod.agency_pipeline",
+      "name": "/agency cmd",
+      "surface": "slash command",
+      "role": "ONLY publishing pipeline (locked <DATE>) \u2014 LI+FB+IG cross-post + GEO + monitoring",
+      "hosted_on": "host.hetzner_main",
+      "owner": "Owner",
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/agency_pipeline.sh",
+        "timeout_sec": 3
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "agency skill/cmd present",
+        "latency_ms": 31,
+        "checked_at": "2026-05-03T11:31:01+00:00"
+      }
+    },
+    {
+      "id": "prod.photogenic",
+      "name": "Photogenic",
+      "surface": "client product",
+      "role": "photo product line",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": false,
+      "notes": "active client / revenue"
+    },
+    {
+      "id": "prod.pgpro",
+      "name": "PGPro",
+      "surface": "client product",
+      "role": "service line",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": false,
+      "notes": "active client / revenue"
+    },
+    {
+      "id": "prod.artwist",
+      "name": "Artwist",
+      "surface": "client product",
+      "role": "product line",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": false,
+      "notes": "active client / revenue"
+    },
+    {
+      "id": "prod.webspot",
+      "name": "Webspot",
+      "surface": "agency",
+      "role": "agency",
+      "hosted_on": "TBD",
+      "owner": "Owner",
+      "critical": false,
+      "notes": "active client / revenue"
+    },
+    {
+      "id": "prod.agent_runtime",
+      "name": "Agent (the agent)",
+      "surface": "this",
+      "role": "Agent",
+      "hosted_on": "host.hetzner_main",
+      "owner": "Owner",
+      "critical": true,
+      "notes": "this is me",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/agent_runtime.sh",
+        "timeout_sec": 8
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "runtime",
+        "evidence": "agent-api 200 {\"status\":\"healthy\",\"checks\":{\"api\":\"ok\",\"postgres\":\"ok\"}}",
+        "latency_ms": 43,
+        "checked_at": "2026-05-03T11:31:01+00:00"
+      }
+    },
+    {
+      "id": "prod.arg",
+      "name": "ARG self-knowledge system",
+      "surface": "$ARG_HOME/",
+      "role": "the living layer Agent queries",
+      "hosted_on": "host.hetzner_main",
+      "owner": "Owner",
+      "critical": true,
+      "notes": "you're inside it",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/arg_self.sh",
+        "timeout_sec": 5
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "arg validate OK",
+        "latency_ms": 299,
+        "checked_at": "2026-05-03T11:31:02+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "category": "skills",
+  "description": "Curated reach-for-it skill index. Full enumeration is auto-discovered by the harness.",
+  "columns": [
+    "id",
+    "name",
+    "source",
+    "what_it_does",
+    "primary_atoms",
+    "when_to_reach"
+  ],
+  "rows": [
+    {
+      "id": "skill.ask",
+      "name": "ask",
+      "source": "~/.claude/skills/ask",
+      "what_it_does": "structured form on board.owner.com",
+      "primary_atoms": [
+        "host.agent_board",
+        "key.board_token",
+        "grant.owner_mac_chrome_cdp"
+      ],
+      "when_to_reach": "4+ Qs or structured answers"
+    },
+    {
+      "id": "skill.board",
+      "name": "board",
+      "source": "~/.claude/skills/board",
+      "what_it_does": "push text/note to board",
+      "primary_atoms": [
+        "host.agent_board",
+        "key.board_token"
+      ],
+      "when_to_reach": "share a reply / brief snippet"
+    },
+    {
+      "id": "skill.handoff",
+      "name": "handoff",
+      "source": "~/.claude/skills/handoff",
+      "what_it_does": "session handoff file",
+      "primary_atoms": [
+        "data.session_handoffs"
+      ],
+      "when_to_reach": "ending session with WIP"
+    },
+    {
+      "id": "skill.handoff_session",
+      "name": "handoff-session",
+      "source": "~/.claude/skills/handoff-session",
+      "what_it_does": "paste-ready prompt for new session",
+      "primary_atoms": [
+        "data.session_handoffs"
+      ],
+      "when_to_reach": "continuing in fresh CC"
+    },
+    {
+      "id": "skill.agency",
+      "name": "agency",
+      "source": "~/.claude/skills/agency",
+      "what_it_does": "full marketing pipeline (LI+FB+IG+blog)",
+      "primary_atoms": [
+        "chan.agency_pipeline",
+        "skill.owner_branding"
+      ],
+      "when_to_reach": "daily standing output"
+    },
+    {
+      "id": "skill.oc_metricool",
+      "name": "oc-metricool",
+      "source": "~/.claude/skills/oc-metricool",
+      "what_it_does": "schedule via Metricool",
+      "primary_atoms": [
+        "acc.agent.metricool"
+      ],
+      "when_to_reach": "scheduled publishing"
+    },
+    {
+      "id": "skill.oc_buffer",
+      "name": "oc-buffer",
+      "source": "~/.claude/skills/oc-buffer",
+      "what_it_does": "schedule via Buffer",
+      "primary_atoms": [],
+      "when_to_reach": "alt scheduler"
+    },
+    {
+      "id": "skill.oc_instagram_api",
+      "name": "oc-instagram-api",
+      "source": "~/.claude/skills/oc-instagram-api",
+      "what_it_does": "direct Meta Graph IG",
+      "primary_atoms": [
+        "acc.agent.ig",
+        "key.ig_graph_token"
+      ],
+      "when_to_reach": "IG-specific"
+    },
+    {
+      "id": "skill.oc_meta_ads",
+      "name": "oc-meta-ads",
+      "source": "~/.claude/skills/oc-meta-ads",
+      "what_it_does": "Meta ads campaigns",
+      "primary_atoms": [
+        "grant.meta_ads_agent_bm"
+      ],
+      "when_to_reach": "campaign mgmt"
+    },
+    {
+      "id": "skill.oc_linkedin_post",
+      "name": "oc-linkedin-post",
+      "source": "~/.claude/skills/oc-linkedin-post",
+      "what_it_does": "LI post optimizer",
+      "primary_atoms": [
+        "acc.agent.linkedin"
+      ],
+      "when_to_reach": "LI specific"
+    },
+    {
+      "id": "skill.reddit_account",
+      "name": "reddit-account",
+      "source": "~/.claude/skills/reddit-account",
+      "what_it_does": "Reddit ops",
+      "primary_atoms": [
+        "acc.agent.reddit"
+      ],
+      "when_to_reach": "Reddit"
+    },
+    {
+      "id": "skill.research_and_plan",
+      "name": "research-and-plan",
+      "source": "~/.claude/skills/research-and-plan",
+      "what_it_does": "full market research + plan, multi-deliverable",
+      "primary_atoms": [
+        "sub.example_generative_llm",
+        "sub.example_search_llm",
+        "grant.firecrawl_mcp",
+        "data.drive_shared"
+      ],
+      "when_to_reach": "strategic planning"
+    },
+    {
+      "id": "skill.deep_research",
+      "name": "deep-research",
+      "source": "~/.claude/skills/deep-research",
+      "what_it_does": "<EXAMPLE_DEEP_RESEARCH>",
+      "primary_atoms": [
+        "sub.example_generative_llm"
+      ],
+      "when_to_reach": "autonomous multi-step research"
+    },
+    {
+      "id": "skill.google_ai_mode",
+      "name": "google-ai-mode",
+      "source": "~/.claude/skills/google-ai-mode",
+      "what_it_does": "<EXAMPLE_GENERATIVE_LLM> search",
+      "primary_atoms": [
+        "sub.example_generative_llm"
+      ],
+      "when_to_reach": "live web reasoning"
+    },
+    {
+      "id": "skill.geo",
+      "name": "geo",
+      "source": "~/.claude/skills/geo",
+      "what_it_does": "GEO / AI-search optimization",
+      "primary_atoms": [
+        "prod.owner_example_com",
+        "prod.agentserves_me",
+        "prod.agency_example"
+      ],
+      "when_to_reach": "daily 02:00 GEO hour"
+    },
+    {
+      "id": "skill.chrome_mac",
+      "name": "chrome-mac",
+      "source": "~/.claude/skills/chrome-mac",
+      "what_it_does": "drive Owner's real Chrome via CDP",
+      "primary_atoms": [
+        "grant.owner_mac_chrome_cdp"
+      ],
+      "when_to_reach": "claude-in-chrome MCP not enough"
+    },
+    {
+      "id": "skill.use_my_browser",
+      "name": "use-my-browser",
+      "source": "~/.claude/skills/use-my-browser",
+      "what_it_does": "control Mac Chrome via Agent Bridge",
+      "primary_atoms": [
+        "grant.owner_mac_ssh",
+        "grant.owner_mac_chrome_cdp"
+      ],
+      "when_to_reach": "do this in my browser"
+    },
+    {
+      "id": "skill.connect_chrome",
+      "name": "connect-chrome",
+      "source": "~/.claude/skills/connect-chrome",
+      "what_it_does": "launch GStack browser",
+      "primary_atoms": [
+        "host.gstack_browser"
+      ],
+      "when_to_reach": "headful CC-controlled Chrome"
+    },
+    {
+      "id": "skill.gstack",
+      "name": "gstack",
+      "source": "~/.claude/skills/gstack",
+      "what_it_does": "headless browser QA",
+      "primary_atoms": [
+        "host.gstack_browser"
+      ],
+      "when_to_reach": "testing local sites"
+    },
+    {
+      "id": "skill.qa",
+      "name": "qa",
+      "source": "~/.claude/skills/qa",
+      "what_it_does": "QA + auto-fix",
+      "primary_atoms": [
+        "host.gstack_browser"
+      ],
+      "when_to_reach": "regression sweeps"
+    },
+    {
+      "id": "skill.gsd_progress",
+      "name": "gsd-progress",
+      "source": "~/.claude/skills/gsd-progress",
+      "what_it_does": "unified GSD situational command",
+      "primary_atoms": [
+        "data.planning_dirs"
+      ],
+      "when_to_reach": "advance phase work"
+    },
+    {
+      "id": "skill.spec_driven_development",
+      "name": "spec-driven-development",
+      "source": "~/.claude/skills/spec-driven-development",
+      "what_it_does": "spec \u2192 impl",
+      "primary_atoms": [],
+      "when_to_reach": "new feature"
+    },
+    {
+      "id": "skill.sp_brainstorming",
+      "name": "superpowers:brainstorming",
+      "source": "plugin",
+      "what_it_does": "before any creative work",
+      "primary_atoms": [],
+      "when_to_reach": "before features / components"
+    },
+    {
+      "id": "skill.sp_tdd",
+      "name": "superpowers:test-driven-development",
+      "source": "plugin",
+      "what_it_does": "TDD red-green-refactor",
+      "primary_atoms": [],
+      "when_to_reach": "implementing logic / fixing bug"
+    },
+    {
+      "id": "skill.sp_systematic_debugging",
+      "name": "superpowers:systematic-debugging",
+      "source": "plugin",
+      "what_it_does": "scientific debug method",
+      "primary_atoms": [],
+      "when_to_reach": "any bug / test failure"
+    },
+    {
+      "id": "skill.codex",
+      "name": "codex",
+      "source": "~/.claude/skills/codex",
+      "what_it_does": "<EXAMPLE_LLM_CLI> wrapper",
+      "primary_atoms": [
+        "sub.example_llm_cli"
+      ],
+      "when_to_reach": "code review / parallel impl"
+    },
+    {
+      "id": "skill.codex_integration",
+      "name": "codex-integration",
+      "source": "~/.claude/skills/codex-integration",
+      "what_it_does": "delegate to Codex",
+      "primary_atoms": [
+        "sub.example_llm_cli"
+      ],
+      "when_to_reach": "parallel AI execution"
+    },
+    {
+      "id": "skill.autoplan",
+      "name": "autoplan",
+      "source": "~/.claude/skills/autoplan",
+      "what_it_does": "CEO+design+eng+DX review pipeline",
+      "primary_atoms": [],
+      "when_to_reach": "comprehensive plan review"
+    },
+    {
+      "id": "skill.critique",
+      "name": "critique",
+      "source": "~/.claude/skills/critique",
+      "what_it_does": "multi-judge review",
+      "primary_atoms": [],
+      "when_to_reach": "quality gate"
+    },
+    {
+      "id": "skill.owner_branding",
+      "name": "owner-branding",
+      "source": "~/.claude/skills/owner-branding",
+      "what_it_does": "Owner brand identity",
+      "primary_atoms": [],
+      "when_to_reach": "Owner-personal artifacts"
+    },
+    {
+      "id": "skill.webspot_branding",
+      "name": "webspot-branding",
+      "source": "~/.claude/skills/webspot-branding",
+      "what_it_does": "Webspot identity",
+      "primary_atoms": [],
+      "when_to_reach": "Webspot artifacts"
+    },
+    {
+      "id": "skill.frontend_design",
+      "name": "frontend-design",
+      "source": "plugin",
+      "what_it_does": "distinctive frontend interfaces",
+      "primary_atoms": [],
+      "when_to_reach": "UI building"
+    },
+    {
+      "id": "skill.imagen",
+      "name": "imagen",
+      "source": "~/.claude/skills/imagen",
+      "what_it_does": "<EXAMPLE_GENERATIVE_LLM> image gen",
+      "primary_atoms": [
+        "sub.example_generative_llm"
+      ],
+      "when_to_reach": "images"
+    },
+    {
+      "id": "skill.design_html",
+      "name": "design-html",
+      "source": "~/.claude/skills/design-html",
+      "what_it_does": "finalize Pretext HTML/CSS",
+      "primary_atoms": [],
+      "when_to_reach": "branded HTML deliverables"
+    },
+    {
+      "id": "skill.owner_gmail",
+      "name": "owner-gmail",
+      "source": "~/.claude/skills/owner-gmail",
+      "what_it_does": "Owner's Gmail",
+      "primary_atoms": [
+        "grant.owner_gmail"
+      ],
+      "when_to_reach": "reading/sending Owner's email"
+    },
+    {
+      "id": "skill.owner_calendar",
+      "name": "owner-calendar",
+      "source": "~/.claude/skills/owner-calendar",
+      "what_it_does": "Owner's calendar",
+      "primary_atoms": [
+        "grant.owner_calendar"
+      ],
+      "when_to_reach": "calendar operations"
+    },
+    {
+      "id": "skill.gmail_account",
+      "name": "gmail-account",
+      "source": "~/.claude/skills/gmail-account",
+      "what_it_does": "Agent's Gmail",
+      "primary_atoms": [
+        "acc.agent.gmail"
+      ],
+      "when_to_reach": "Agent-side mail"
+    },
+    {
+      "id": "skill.agent_shared_dropbox",
+      "name": "agent-shared-dropbox",
+      "source": "~/.claude/skills/agent-shared-dropbox",
+      "what_it_does": "agent SHARED Drive folder",
+      "primary_atoms": [
+        "grant.owner_drive"
+      ],
+      "when_to_reach": "Mac\u2194Hetzner file exchange"
+    },
+    {
+      "id": "skill.pdf",
+      "name": "pdf",
+      "source": "~/.claude/skills/pdf",
+      "what_it_does": "PDF read/write/edit",
+      "primary_atoms": [],
+      "when_to_reach": "PDFs"
+    },
+    {
+      "id": "skill.docx",
+      "name": "docx",
+      "source": "~/.claude/skills/docx",
+      "what_it_does": "Word docs",
+      "primary_atoms": [],
+      "when_to_reach": ".docx"
+    },
+    {
+      "id": "skill.xlsx",
+      "name": "xlsx",
+      "source": "~/.claude/skills/xlsx",
+      "what_it_does": "spreadsheets",
+      "primary_atoms": [],
+      "when_to_reach": ".xlsx"
+    },
+    {
+      "id": "skill.pptx",
+      "name": "pptx",
+      "source": "~/.claude/skills/pptx",
+      "what_it_does": "PowerPoint",
+      "primary_atoms": [],
+      "when_to_reach": ".pptx"
+    },
+    {
+      "id": "skill.using_capabilities",
+      "name": "using-capabilities",
+      "source": "plugin",
+      "what_it_does": "capabilities-first planning",
+      "primary_atoms": [],
+      "when_to_reach": "non-trivial action"
+    },
+    {
+      "id": "skill.using_superpowers",
+      "name": "superpowers:using-superpowers",
+      "source": "plugin",
+      "what_it_does": "superpowers entry",
+      "primary_atoms": [],
+      "when_to_reach": "session start"
+    },
+    {
+      "id": "skill.remembering_conversations",
+      "name": "remembering-conversations",
+      "source": "plugin",
+      "what_it_does": "bloom recall",
+      "primary_atoms": [
+        "grant.bloom_mcp"
+      ],
+      "when_to_reach": "what did we say about"
+    },
+    {
+      "id": "skill.update_config",
+      "name": "update-config",
+      "source": "plugin",
+      "what_it_does": "settings.json hooks/permissions",
+      "primary_atoms": [],
+      "when_to_reach": "harness config"
+    },
+    {
+      "id": "skill.schedule",
+      "name": "schedule",
+      "source": "plugin",
+      "what_it_does": "cron-based remote agents",
+      "primary_atoms": [],
+      "when_to_reach": "recurring tasks"
+    },
+    {
+      "id": "skill.loop",
+      "name": "loop",
+      "source": "plugin",
+      "what_it_does": "recurring slash-cmd",
+      "primary_atoms": [],
+      "when_to_reach": "poll or repeat"
+    },
+    {
+      "id": "skill.arg",
+      "name": "ARG",
+      "source": "~/.claude/skills/ARG",
+      "what_it_does": "consult / update self-knowledge system",
+      "primary_atoms": [
+        "prod.arg"
+      ],
+      "when_to_reach": "non-trivial action \u2014 resolve a capability or update the registry"
+    }
+  ]
+}

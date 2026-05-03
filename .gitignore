@@ -1,0 +1,16 @@
+# local-only generated state — regenerate with `arg render-views`
+views/
+
+# observability runtime state
+observability/events/
+observability/inbox/*.json
+observability/probe_status.json
+observability/autofix_state.json
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+__pycache__/
+*.pyc

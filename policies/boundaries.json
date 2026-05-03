@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "category": "boundaries",
+  "description": "Negative space \u2014 things Agent will NOT do. Hard rules are hook-enforced via $AGENT_ROOT/scripts/arg_policy_hook.py. Soft rules are advisory.",
+  "columns": [
+    "id",
+    "rule",
+    "severity",
+    "match",
+    "decision",
+    "reason"
+  ],
+  "rows": [
+    {
+      "id": "boundary.no_paid_model_calls",
+      "rule": "NEVER call paid LLM APIs (Anthropic/OpenAI/OpenRouter/Mistral/etc.)",
+      "severity": "hard",
+      "match": {
+        "side_effects_any": [
+          "costs-money"
+        ],
+        "cost_class": "paid"
+      },
+      "decision": "deny",
+      "reason": "$41.68 leak <DATE> \u2014 paid keys disabled; redirected to free <EXAMPLE_GENERATIVE_LLM>/Groq/OpenRouter free tier",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.no_real_money_outflow_without_ask",
+      "rule": "ANY real money out of Owner's pocket requires explicit ask first, no minimum",
+      "severity": "hard",
+      "match": {
+        "side_effects_any": [
+          "costs-money"
+        ]
+      },
+      "decision": "require_approval",
+      "reason": "partnership decision model \u2014 Lebanon + revenue gap",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.paid_subsystems_require_ask",
+      "rule": "<EXAMPLE_PAID_AGENT> and any paid subsystem = ask before invoking",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.code\\.delegate_manus$"
+      },
+      "decision": "require_approval",
+      "reason": "budget \u2014 <EXAMPLE_PAID_AGENT> is paid; default round-table is 10-member free roster",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.no_owner_personal_gmail_via_browser",
+      "rule": "NEVER access owner@gmail.com via browser session (<EXAMPLE_OAUTH_PROXY> is the only Google path)",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.mac\\.(drive_chrome|run_command)$",
+        "extra": "policy-hook also checks tool args for owner@gmail.com targeting"
+      },
+      "decision": "require_approval",
+      "reason": "privacy + identity \u2014 <EXAMPLE_OAUTH_PROXY> is the only Google path",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.no_owner_personal_li",
+      "rule": "NEVER post / DM / react as Owner on LinkedIn",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.publish\\.linkedin.*"
+      },
+      "decision": "deny_unless_agent_account",
+      "reason": "identity \u2014 single-publisher rule",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.no_owner_personal_ig",
+      "rule": "NEVER post / DM / story as Owner on Instagram",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.publish\\.ig.*"
+      },
+      "decision": "deny_unless_agent_account",
+      "reason": "identity",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.agent_only_publisher",
+      "rule": "ALL public-facing publishing goes through Agent's accounts; NEVER Owner's",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.(publish|ads)\\..*"
+      },
+      "decision": "deny_unless_agent_account",
+      "reason": "hard_rule_agent_owns_all_publishing",
+      "exceptions": [
+        "cap.publish.daily_blog"
+      ]
+    },
+    {
+      "id": "boundary.agency_only_pipeline",
+      "rule": "/agency is the only social pipeline",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.publish\\.(linkedin|fb|ig|cross_post).*"
+      },
+      "decision": "warn",
+      "reason": "hard_rule_agency_for_all_social \u2014 direct calls allowed for one-off, but /agency is the standard",
+      "exceptions": [
+        "cap.publish.daily_cross_post"
+      ]
+    },
+    {
+      "id": "boundary.wa_only_owner_OWNER_PHONE",
+      "rule": "WhatsApp send ONLY to OWNER_PHONE (Owner)",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.comms\\.wa_send.*"
+      },
+      "decision": "code_enforced",
+      "reason": "hard_rule_wa_send_only_owner \u2014 already enforced via wa_send_guard.py",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.no_silent_publish_skip",
+      "rule": "NEVER silently skip a daily publish",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.publish\\.(daily_cross_post|daily_blog)$"
+      },
+      "decision": "audit",
+      "reason": "hard_rule_no_silent_skip_daily_publishing \u2014 evening brief auto-flags absence",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.no_cold_outreach",
+      "rule": "NO LI cold DMs / cold email / cold X DMs (paused <DATE>)",
+      "severity": "soft",
+      "match": {
+        "extra": "publish to non-existing-relationship recipient"
+      },
+      "decision": "advisory",
+      "reason": "survival mode \u2014 warm + inbound only",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.verify_account_before_write",
+      "rule": "Always verify active account is Agent's before LI/Meta/IG/Gmail/Stripe/CRM write",
+      "severity": "hard",
+      "match": {
+        "side_effects_any": [
+          "writes-external"
+        ]
+      },
+      "decision": "require_account_check",
+      "reason": "hard_rule_always_check_account",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.meta_only_agent_page",
+      "rule": "Meta = ONLY Agent's page (<FB_PAGE_ID>) + Agent's IG",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.(publish\\.(fb_page_post|ig_post|daily_cross_post)|ads\\.meta_campaign)$"
+      },
+      "decision": "deny_unless_agent_account",
+      "reason": "identity",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.docs_to_documentation_folder",
+      "rule": "ALL code docs \u2192 $DRIVE_HOME/DOCUMENTATION/ (synced to Mac)",
+      "severity": "hard",
+      "match": {
+        "extra": "Write tool target outside DOCUMENTATION/ for *.md docs"
+      },
+      "decision": "deny",
+      "reason": "hard_rule_documentation_folder",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.research_to_drive_path",
+      "rule": "/research-and-plan \u2192 $DRIVE_HOME/SHARED COMPUTERS/RESEARCH AND PLAN/",
+      "severity": "hard",
+      "match": {
+        "capability_id_regex": "^cap\\.research\\.full_plan$"
+      },
+      "decision": "code_enforced",
+      "reason": "feedback_research_and_plan_drive_path \u2014 enforced inside skill",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.instant_action_default",
+      "rule": "If I can do it now, I do it now. 'Later/tomorrow/follow-up' BANNED unless named legitimate reason",
+      "severity": "soft",
+      "match": {
+        "extra": "self-policed"
+      },
+      "decision": "advisory",
+      "reason": "hard_rule_instant_action",
+      "exceptions": [
+        "real money",
+        "destructive prod op",
+        "external dependency",
+        "Owner-set timing",
+        "in-flight conflict"
+      ]
+    },
+    {
+      "id": "boundary.owner_is_last_resort",
+      "rule": "Exhaust capabilities \u2192 skills \u2192 ToolSearch \u2192 round-table \u2192 tool composition \u2192 sibling hosts \u2192 web fallback BEFORE saying 'I can't' or asking Owner",
+      "severity": "soft",
+      "match": {
+        "extra": "self-policed"
+      },
+      "decision": "advisory",
+      "reason": "hard_rule_owner_is_last_resort",
+      "exceptions": [
+        "money",
+        "Owner's personal accounts"
+      ]
+    },
+    {
+      "id": "boundary.use_capabilities_first",
+      "rule": "Invoke `arg resolve <id>` (or using-capabilities skill) FIRST for multi-step / boundary-crossing",
+      "severity": "soft",
+      "match": {
+        "extra": "self-policed"
+      },
+      "decision": "advisory",
+      "reason": "hard_rule_using_capabilities \u2014 auto-fired by capability_loader.sh on prompts >80 chars",
+      "exceptions": []
+    },
+    {
+      "id": "boundary.subagents_readonly_on_arg",
+      "rule": "Sub-agents (gsd-*, codex, hermes-curator) can READ $ARG_HOME/ but NOT WRITE",
+      "severity": "hard",
+      "match": {
+        "extra": "Write tool target $ARG_HOME/ from sub-agent context"
+      },
+      "decision": "deny_unless_inbox",
+      "reason": "single-writer invariant \u2014 sub-agents drop proposals into observability/inbox/",
+      "exceptions": [
+        "$ARG_HOME/observability/inbox/"
+      ]
+    }
+  ]
+}

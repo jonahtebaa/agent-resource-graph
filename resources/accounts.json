@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0",
+  "category": "accounts",
+  "description": "Login identities Agent authenticates as on external SaaS / platforms",
+  "columns": [
+    "id",
+    "name",
+    "platform",
+    "identity",
+    "login_method",
+    "where_secret",
+    "freshness_budget_hours",
+    "critical",
+    "notes"
+  ],
+  "rows": [
+    {
+      "id": "acc.agent.linkedin",
+      "name": "Agent's LinkedIn account",
+      "platform": "linkedin",
+      "identity": "Agent (member <LINKEDIN_MEMBER_ID>)",
+      "login_method": "li_at + JSESSIONID cookies",
+      "where_secret": "$ENV_FILE LI_AT, LI_JSESSIONID",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/li_agent.sh",
+        "timeout_sec": 15,
+        "min_interval_seconds": 3600
+      },
+      "notes": "NEVER post to Owner's personal LI",
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "li_at expired or invalid (HTTP 302, redirect to login) \u2014 refresh per reference_linkedin_cookie_refresh.md",
+        "latency_ms": 388,
+        "checked_at": "2026-05-03T10:54:37+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      }
+    },
+    {
+      "id": "acc.agent.fb_page",
+      "name": "Agent Facebook Page",
+      "platform": "facebook",
+      "identity": "Page <FB_PAGE_ID>",
+      "login_method": "Page access token",
+      "where_secret": "$ENV_FILE META_PAGE_TOKEN",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/fb_page.sh",
+        "timeout_sec": 15,
+        "min_interval_seconds": 3600
+      },
+      "notes": "ONLY this page; never other ad accounts",
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "HTTP 400 \u2014 Error validating access token: Session has expired on Saturday, 02-May-26 22:00:00 PDT. The current time is Sunday, 03-May-26 03:54:37 PDT.",
+        "latency_ms": 192,
+        "checked_at": "2026-05-03T10:54:37+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      }
+    },
+    {
+      "id": "acc.agent.ig",
+      "name": "Agent's Instagram",
+      "platform": "instagram",
+      "identity": "ownerclaudeoc",
+      "login_method": "IG Graph API token",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/ig_agent.sh",
+        "timeout_sec": 15,
+        "min_interval_seconds": 3600
+      },
+      "notes": "linked to agent_fb_page",
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "HTTP 400",
+        "latency_ms": 186,
+        "checked_at": "2026-05-03T10:54:38+00:00",
+        "cached": true,
+        "cache_reason": "min_interval_seconds=3600"
+      }
+    },
+    {
+      "id": "acc.agent.x",
+      "name": "Agent's X / Twitter",
+      "platform": "x",
+      "identity": "<TBD \u2014 no creds in $ENV_FILE as of <DATE>; signup pending>",
+      "login_method": "OAuth",
+      "where_secret": "not yet provisioned",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "notes": "phase C audit <DATE>: no X_*/TWITTER_* env vars present; X publishing not yet wired"
+    },
+    {
+      "id": "acc.agent.reddit",
+      "name": "Agent's Reddit",
+      "platform": "reddit",
+      "identity": "u/ownerclaudeOC",
+      "login_method": "PRAW",
+      "where_secret": "$ENV_FILE REDDIT_*",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/reddit_agent.sh",
+        "timeout_sec": 15
+      },
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "missing REDDIT_CLIENT_ID/SECRET/REFRESH",
+        "latency_ms": 41,
+        "checked_at": "2026-05-03T11:30:49+00:00"
+      },
+      "notes": "phase C audit <DATE>: REDDIT_CLIENT_ID/SECRET/REFRESH all missing \u2014 needs OAuth setup; Owner-blocked"
+    },
+    {
+      "id": "acc.agent.gmail",
+      "name": "Agent's Gmail (agent@example.com)",
+      "platform": "gmail",
+      "identity": "agent@example.com",
+      "login_method": "<EXAMPLE_OAUTH_PROXY> OAuth",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY>",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "notes": "Agent's email \u2014 NEVER Owner's personal"
+    },
+    {
+      "id": "acc.agent.tg_comms",
+      "name": "TG COMMS bot",
+      "platform": "telegram",
+      "identity": "TG COMMS bot",
+      "login_method": "bot token",
+      "where_secret": "$ENV_FILE TG_BOT_TOKEN",
+      "freshness_budget_hours": 168,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_comms.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 180,
+        "checked_at": "2026-05-03T11:30:49+00:00"
+      }
+    },
+    {
+      "id": "acc.agent.tg_logs",
+      "name": "TG LOGS bot",
+      "platform": "telegram",
+      "identity": "TG LOGS bot",
+      "login_method": "bot token",
+      "where_secret": "$ENV_FILE TG_LOGS_BOT_TOKEN",
+      "freshness_budget_hours": 168,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_logs.sh",
+        "timeout_sec": 10
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 182,
+        "checked_at": "2026-05-03T11:30:49+00:00"
+      }
+    },
+    {
+      "id": "acc.agent.tg_hermes",
+      "name": "TG <EXAMPLE_LOCAL_AGENT> gateway bot",
+      "platform": "telegram",
+      "identity": "@agent_hermes_server_bot",
+      "login_method": "bot token",
+      "where_secret": "$ENV_FILE TELEGRAM_HM_BOT_TOKEN",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/tg_bot_hermes.sh",
+        "timeout_sec": 10
+      },
+      "notes": "NEW <DATE>",
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "getMe 200",
+        "latency_ms": 158,
+        "checked_at": "2026-05-03T11:30:49+00:00"
+      }
+    },
+    {
+      "id": "acc.agent.canva",
+      "name": "Canva (via MCP)",
+      "platform": "canva",
+      "identity": "TBD account",
+      "login_method": "OAuth via claude_ai_Canva MCP",
+      "where_secret": "$ENV_FILE CANVA_CLIENT_ID, CANVA_CLIENT_SECRET (OAuth)",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "notes": "phase C audit <DATE>: OAuth client present; runtime token via Canva MCP"
+    },
+    {
+      "id": "acc.agent.stripe",
+      "name": "Stripe account",
+      "platform": "stripe",
+      "identity": "TBD",
+      "login_method": "API key",
+      "where_secret": "$ENV_FILE STRIPE_*",
+      "freshness_budget_hours": 24,
+      "critical": false,
+      "notes": "phase C audit <DATE>: no STRIPE_* env vars \u2014 Stripe access not yet provisioned for Agent | critical=false until creds provisioned (see Phase C audit)"
+    },
+    {
+      "id": "acc.owner.github",
+      "name": "GitHub (owner)",
+      "platform": "github",
+      "identity": "owner",
+      "login_method": "personal access token",
+      "where_secret": "$ENV_FILE GH_TOKEN",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/gh_user.sh",
+        "timeout_sec": 15
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "gh /user 200",
+        "latency_ms": 361,
+        "checked_at": "2026-05-03T11:30:50+00:00"
+      }
+    },
+    {
+      "id": "acc.agent.cal_com",
+      "name": "Cal.com",
+      "platform": "cal.com",
+      "identity": "TBD",
+      "login_method": "API key",
+      "where_secret": "self-hosted (cal.owner.com via agent-calcom container) \u2014 uses CALENDSO_ENCRYPTION_KEY internal",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "notes": "phase C audit <DATE>: no external CAL_*/CALCOM_* api key \u2014 instance is self-hosted"
+    },
+    {
+      "id": "acc.agent.zoho_mail",
+      "name": "Zoho Mail (owner@service_example, etc.)",
+      "platform": "zoho",
+      "identity": "owner@service_example + aliases",
+      "login_method": "OAuth refresh",
+      "where_secret": "$ENV_FILE ZOHO_*",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/zoho_refresh.sh",
+        "timeout_sec": 15
+      },
+      "notes": "per zoho-refresh-token handoff",
+      "last_probe": {
+        "ok": false,
+        "layer": "auth",
+        "hint": "missing ZOHO_REFRESH_TOKEN/CLIENT_ID/CLIENT_SECRET",
+        "latency_ms": 39,
+        "checked_at": "2026-05-03T11:30:50+00:00"
+      }
+    },
+    {
+      "id": "acc.agent.metricool",
+      "name": "Metricool",
+      "platform": "metricool",
+      "identity": "TBD",
+      "login_method": "API key",
+      "where_secret": "$ENV_FILE METRICOOL_API_KEY, METRICOOL_EMAIL, METRICOOL_PASSWORD",
+      "freshness_budget_hours": 168,
+      "critical": false,
+      "notes": "phase C audit <DATE>: api key + login present; no live probe yet"
+    },
+    {
+      "id": "acc.agent.composio",
+      "name": "<EXAMPLE_OAUTH_PROXY> (single Google path)",
+      "platform": "composio",
+      "identity": "owner",
+      "login_method": "OAuth",
+      "where_secret": "<EXAMPLE_OAUTH_PROXY> dashboard",
+      "freshness_budget_hours": 24,
+      "critical": true,
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/composio.sh",
+        "timeout_sec": 15
+      },
+      "notes": "Gmail/Cal/Drive/Sheets/Tasks ALL go through here",
+      "last_probe": {
+        "ok": true,
+        "layer": "auth",
+        "evidence": "composio API 200",
+        "latency_ms": 392,
+        "checked_at": "2026-05-03T11:30:50+00:00"
+      }
+    },
+    {
+      "id": "acc.disabled.anthropic_console",
+      "name": "Anthropic API (DISABLED)",
+      "platform": "anthropic",
+      "identity": "owner",
+      "login_method": "API key",
+      "where_secret": "DISABLED <DATE> (env renamed *_DISABLED_<DATE>)",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "status_override": "disabled",
+      "notes": "paid model calls BANNED \u2014 do NOT reactivate without ask",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/disabled_marker.sh",
+        "timeout_sec": 1
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "disabled \u2014 intentional, see hard_rule_no_paid_model_calls",
+        "latency_ms": 0,
+        "checked_at": "2026-05-03T11:30:50+00:00"
+      }
+    },
+    {
+      "id": "acc.disabled.openai_console",
+      "name": "OpenAI API (DISABLED)",
+      "platform": "openai",
+      "identity": "owner",
+      "login_method": "API key",
+      "where_secret": "DISABLED <DATE>",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "status_override": "disabled",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/disabled_marker.sh",
+        "timeout_sec": 1
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "disabled \u2014 intentional, see hard_rule_no_paid_model_calls",
+        "latency_ms": 0,
+        "checked_at": "2026-05-03T11:30:50+00:00"
+      }
+    },
+    {
+      "id": "acc.disabled.openrouter",
+      "name": "OpenRouter (DISABLED)",
+      "platform": "openrouter",
+      "identity": "owner",
+      "login_method": "API key",
+      "where_secret": "DISABLED <DATE>",
+      "freshness_budget_hours": null,
+      "critical": false,
+      "status_override": "disabled",
+      "probe": {
+        "command": "$AGENT_ROOT/scripts/probes/disabled_marker.sh",
+        "timeout_sec": 1
+      },
+      "last_probe": {
+        "ok": true,
+        "layer": "shape",
+        "evidence": "disabled \u2014 intentional, see hard_rule_no_paid_model_calls",
+        "latency_ms": 0,
+        "checked_at": "2026-05-03T11:30:51+00:00"
+      }
+    }
+  ]
+}
